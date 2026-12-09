@@ -16,7 +16,7 @@ export default function HeroShopBay() {
             <span className={styles.city}>in Lockport, LA</span>
           </h1>
           <p className={styles.description}>
-            Custom suspension installs, engine rebuilds, transmission swaps, and custom wheels and tires.
+            Lift kits and suspension, tires and rims, everyday auto repair, engine rebuilds and transmission replacement.
           </p>
           <div className={styles.actions}>
             <Link href="/contact" className="btn-accent text-base">Get a Free Quote</Link>

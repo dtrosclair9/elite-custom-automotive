@@ -114,8 +114,8 @@ export default function AboutPage() {
                 <p>
                   Elite is the expansion: the same standards and the same crew, now handling the full picture —
                   2-inch leveling kits on daily drivers, full engine rebuilds on project trucks, wheel and tire fitment,
-                  transmission swap service, and the day-to-day repair work that keeps drivers on the road. Colin is a certified
-                  installer for BDS, Cognito, and Superlift suspension.
+                  transmission swap service, and the day-to-day repair work that keeps drivers on the road. The shop installs BDS,
+                  Cognito, Superlift and other suspension brands.
                 </p>
                 <p>
                   Every job at Elite starts the same way: a real diagnostic, an honest quote, and clear communication

@@ -5,39 +5,57 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-const serviceMenu = [
+type MenuService = {
+  title: string
+  description: string
+  href: string
+  cities?: { city: string; href: string }[]
+}
+
+const serviceMenu: MenuService[] = [
   {
     title: 'Lift Kits & Suspension',
+    description: 'Leveling kits to big lifts',
+    href: '/services/lift-kits-suspension-lockport-la',
     cities: [
-      { city: 'Lockport', href: '/services/lift-kits-suspension-lockport-la' },
       { city: 'Houma', href: '/services/lift-kits-suspension-houma-la' },
       { city: 'Thibodaux', href: '/services/lift-kits-suspension-thibodaux-la' },
     ],
   },
   {
-    title: 'Engine & Trans Service',
-    cities: [
-      { city: 'Lockport', href: '/services/engine-rebuild-transmission-service-lockport-la' },
-      { city: 'Houma', href: '/services/engine-rebuild-transmission-service-houma-la' },
-      { city: 'Thibodaux', href: '/services/engine-rebuild-transmission-service-thibodaux-la' },
-    ],
+    title: 'Tires & Rims',
+    description: 'Tires and rims, sold and installed',
+    href: '/services/tires-rims-lockport-la',
   },
   {
-    title: 'Custom Wheels & Tires',
-    cities: [
-      { city: 'Lockport', href: '/services/custom-wheels-tires-lockport-la' },
-      { city: 'Houma', href: '/services/custom-wheels-tires-houma-la' },
-      { city: 'Thibodaux', href: '/services/custom-wheels-tires-thibodaux-la' },
-    ],
+    title: 'Auto Repair',
+    description: 'Oil changes, brakes, AC, check engine lights',
+    href: '/services/auto-repair-lockport-la',
+  },
+  {
+    title: 'Engine Rebuilds & Swaps',
+    description: 'Rebuilds and engine swaps',
+    href: '/services/engine-rebuild-lockport-la',
+  },
+  {
+    title: 'Transmission Replacement',
+    description: 'Full replacement units',
+    href: '/services/transmission-replacement-lockport-la',
   },
 ]
+
+const serviceFocus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text'
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const servicesRef = useRef<HTMLDivElement>(null)
+  const servicesButtonRef = useRef<HTMLButtonElement>(null)
+  const servicesOpenedByHover = useRef(false)
+  const mobileServicesButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -48,6 +66,7 @@ export default function Header() {
   useEffect(() => {
     setMenuOpen(false)
     setServicesOpen(false)
+    setMobileServicesOpen(false)
   }, [pathname])
 
   useEffect(() => {
@@ -59,6 +78,23 @@ export default function Header() {
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
+
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return
+      if (window.matchMedia('(min-width: 1024px)').matches && servicesOpen) {
+        event.preventDefault()
+        setServicesOpen(false)
+        servicesButtonRef.current?.focus()
+      } else if (menuOpen && mobileServicesOpen) {
+        event.preventDefault()
+        setMobileServicesOpen(false)
+        mobileServicesButtonRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [servicesOpen, menuOpen, mobileServicesOpen])
 
   return (
     <header
@@ -92,59 +128,94 @@ export default function Header() {
               Home
             </Link>
 
-            {/* Services Dropdown */}
-            <div ref={servicesRef} className="relative">
+            {/* Services Dropdown: the padded wrapper bridges the pointer gap. */}
+            <div
+              ref={servicesRef}
+              className="relative"
+              onMouseLeave={() => {
+                if (!servicesRef.current?.contains(document.activeElement)) setServicesOpen(false)
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setServicesOpen(false)
+              }}
+            >
               <button
-                onClick={() => setServicesOpen(!servicesOpen)}
-                onMouseEnter={() => setServicesOpen(true)}
-                className={`text-sm font-display uppercase tracking-wider transition-colors flex items-center gap-1 ${
-                  pathname.startsWith('/services') ? 'text-accent-text' : 'text-chrome hover:text-accent-text'
+                ref={servicesButtonRef}
+                type="button"
+                onClick={(event) => {
+                  // The first pointer click keeps a hover-open panel open; the next closes it.
+                  const keepOpen = event.detail > 0 && servicesOpenedByHover.current
+                  servicesOpenedByHover.current = false
+                  setServicesOpen((open) => keepOpen || !open)
+                }}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse' && !servicesOpen) {
+                    servicesOpenedByHover.current = true
+                    setServicesOpen(true)
+                  }
+                }}
+                className={`min-h-[44px] text-sm font-display uppercase tracking-wider flex items-center gap-1 ${serviceFocus} ${
+                  servicesOpen || pathname.startsWith('/services') ? 'text-accent-text' : 'text-chrome hover:text-accent-text'
                 }`}
                 aria-expanded={servicesOpen}
-                aria-haspopup="true"
+                aria-controls="desktop-services"
               >
                 Services
-                <svg className={`w-3 h-3 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <svg className={`w-3 h-3 ${servicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
 
-              {servicesOpen && (
-                <div
-                  className="absolute top-full right-0 mt-2 w-[680px] bg-primary-dark border border-accent/30 rounded shadow-2xl p-6"
-                  onMouseLeave={() => setServicesOpen(false)}
-                >
-                  <div className="grid grid-cols-3 gap-6">
-                    {serviceMenu.map((group) => (
-                      <div key={group.title}>
-                        <h3 className="text-accent-text text-xs font-bold uppercase tracking-widest mb-3 pb-2 border-b border-primary-light">
-                          {group.title}
-                        </h3>
-                        <ul className="space-y-2">
-                          {group.cities.map((c) => (
-                            <li key={c.href}>
+              <div
+                id="desktop-services"
+                hidden={!servicesOpen}
+                className="absolute top-full -right-64 w-[760px] pt-6"
+              >
+                <div className="max-h-[calc(100dvh-104px)] overflow-y-auto overscroll-contain border border-primary-light border-t-2 border-t-accent bg-primary-dark shadow-2xl font-sans">
+                  <ul className="grid grid-cols-6 gap-px bg-primary-light">
+                    {serviceMenu.map((service, index) => (
+                      <li key={service.href} className={`bg-primary-dark p-5 ${index < 3 ? 'col-span-2' : 'col-span-3'}`}>
+                        <Link
+                          href={service.href}
+                          onClick={() => setServicesOpen(false)}
+                          className={`flex min-h-[44px] items-start justify-between gap-3 text-chrome-light hover:text-accent-text ${serviceFocus}`}
+                        >
+                          <span>
+                            <span className={`block font-display text-xl uppercase leading-snug ${index < 3 ? 'min-h-[50px]' : ''}`}>{service.title}</span>
+                            <span className="mt-2 block text-xs leading-relaxed text-chrome">{service.description}</span>
+                          </span>
+                          <span aria-hidden="true" className="shrink-0 text-lg text-accent-text">→</span>
+                        </Link>
+                        {service.cities && (
+                          <div className="mt-2 flex flex-wrap items-center gap-x-4 text-xs text-chrome-dark">
+                            {service.cities.map((city) => (
                               <Link
-                                href={c.href}
-                                className="text-chrome hover:text-accent-text text-sm font-medium transition-colors block py-1"
+                                key={city.href}
+                                href={city.href}
+                                onClick={() => setServicesOpen(false)}
+                                aria-label={`${service.title} in ${city.city}`}
+                                className={`inline-flex min-h-[44px] items-center underline decoration-chrome-dark/50 underline-offset-4 hover:text-accent-text ${serviceFocus}`}
                               >
-                                {c.city}, LA
+                                {city.city}
                               </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                            ))}
+                          </div>
+                        )}
+                      </li>
                     ))}
-                  </div>
-                  <div className="mt-5 pt-4 border-t border-primary-light text-center">
+                  </ul>
+                  <div className="flex items-center justify-between gap-4 border-t border-primary-light px-6 py-2">
+                    <p className="text-xs text-chrome-dark">Mon–Fri 7:30–5 · 5609 Hwy 1, Lockport</p>
                     <Link
                       href="/services"
-                      className="text-chrome hover:text-accent-text text-sm font-display uppercase tracking-wider"
+                      onClick={() => setServicesOpen(false)}
+                      className={`inline-flex min-h-[44px] items-center gap-3 font-display text-sm uppercase tracking-wider text-chrome-light hover:text-accent-text ${serviceFocus}`}
                     >
-                      View All Services →
+                      View all services <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
 
             <Link
@@ -198,38 +269,65 @@ export default function Header() {
 
         {/* Mobile Nav */}
         {menuOpen && (
-          <nav id="mobile-nav" className="lg:hidden border-t border-primary-light pb-6 pt-4" aria-label="Mobile navigation">
+          <nav id="mobile-nav" className="lg:hidden max-h-[calc(100dvh-97px)] overflow-y-auto overscroll-contain border-t border-primary-light pb-6 pt-4" aria-label="Mobile navigation">
             <div className="flex flex-col gap-1">
               <Link href="/" className="px-3 py-3 text-sm font-display uppercase tracking-wider text-chrome hover:text-accent-text">
                 Home
               </Link>
 
-              <div className="px-3 py-2">
-                <p className="text-accent-text text-xs font-bold uppercase tracking-widest mb-2">Services</p>
-                {serviceMenu.map((group) => (
-                  <div key={group.title} className="mb-3">
-                    <p className="text-chrome-dark text-xs font-semibold uppercase tracking-wider mb-1.5">
-                      {group.title}
-                    </p>
-                    <div className="pl-2 flex flex-col gap-1">
-                      {group.cities.map((c) => (
-                        <Link
-                          key={c.href}
-                          href={c.href}
-                          className="text-chrome hover:text-accent-text text-sm py-1"
-                        >
-                          → {c.city}, LA
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-                <Link
-                  href="/services"
-                  className="text-accent-text hover:text-accent-text text-sm font-display uppercase tracking-wider mt-2 inline-block"
+              <div>
+                <button
+                  ref={mobileServicesButtonRef}
+                  type="button"
+                  onClick={() => setMobileServicesOpen((open) => !open)}
+                  aria-expanded={mobileServicesOpen}
+                  aria-controls="mobile-services"
+                  className={`flex min-h-[44px] w-full items-center justify-between px-3 py-3 text-sm font-display uppercase tracking-wider text-accent-text ${serviceFocus}`}
                 >
-                  View All Services
-                </Link>
+                  Services
+                  <svg className={`h-4 w-4 ${mobileServicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div id="mobile-services" hidden={!mobileServicesOpen} className="mx-3 mb-2 border-l-2 border-accent bg-primary px-4 py-3 font-sans">
+                  <ul className="divide-y divide-primary-light">
+                    {serviceMenu.map((service) => (
+                      <li key={service.href}>
+                        <Link
+                          href={service.href}
+                          onClick={() => setMenuOpen(false)}
+                          className={`flex min-h-[48px] items-center justify-between gap-3 py-3 font-display text-lg uppercase leading-snug text-chrome-light hover:text-accent-text ${serviceFocus}`}
+                        >
+                          {service.title}<span aria-hidden="true" className="shrink-0 text-accent-text">→</span>
+                        </Link>
+                        {service.cities && (
+                          <div className="flex flex-wrap gap-x-5 pb-2 text-xs text-chrome-dark">
+                            {service.cities.map((city) => (
+                              <Link
+                                key={city.href}
+                                href={city.href}
+                                onClick={() => setMenuOpen(false)}
+                                aria-label={`${service.title} in ${city.city}`}
+                                className={`inline-flex min-h-[44px] items-center underline decoration-chrome-dark/50 underline-offset-4 hover:text-accent-text ${serviceFocus}`}
+                              >
+                                {city.city}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-3 border-t border-primary-light pt-1">
+                    <Link
+                      href="/services"
+                      onClick={() => setMenuOpen(false)}
+                      className={`flex min-h-[44px] items-center justify-between gap-3 font-display text-sm uppercase tracking-wider text-accent-text ${serviceFocus}`}
+                    >
+                      View all services <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
               </div>
 
               <Link href="/about" className="px-3 py-3 text-sm font-display uppercase tracking-wider text-chrome hover:text-accent-text">

@@ -1,30 +1,26 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { serviceMeta, pageContent } from './[slug]/content'
+import { serviceMeta, pageContent, serviceOrder } from './[slug]/content'
 import { ogImage } from '@/lib/site'
 import ScheduleButton from '@/components/ScheduleButton'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Services in Lockport, LA | Lift Kits, Engine Rebuilds, Custom Wheels | Elite Custom Automotive' },
+  title: { absolute: 'Lift Kits, Tires & Auto Repair in Lockport, LA | Elite' },
   description:
-    'Custom lift kits, engine rebuilds, transmission swaps, custom wheels and tires, and auto repair in Lockport, Houma, and Thibodaux, LA. Call (985) 258-3831.',
+    'Lift kits, tires and rims, auto repair, engine rebuilds and transmission replacement at our shop in Lockport, LA. Call Elite at (985) 258-3831.',
   openGraph: {
     title: 'Services | Elite Custom Automotive in Lockport, LA',
     description:
-      'Custom lift kits, engine rebuilds, transmission swap service, custom wheels and tires, window tinting, ceramic coating. Serving Lockport, Houma, Thibodaux and all of Lafourche & Terrebonne Parish.',
+      'Lift kits, tires and rims, auto repair, engine rebuilds and transmission replacement at our shop on Hwy 1 in Lockport, LA.',
     url: 'https://elitecustomauto.co/services',
     images: [ogImage],
   },
   alternates: { canonical: 'https://elitecustomauto.co/services' },
 }
 
-const additionalServices = [
-  {
-    title: 'Auto Repair & Maintenance',
-    description:
-      'Oil changes, brakes, diagnostics, tune-ups, and full-service maintenance. Honest pricing, quick turnaround, and the same quality work whether it\'s a $40 oil change or a $4,000 rebuild.',
-  },
+// Tint and coating are listed on Elite's Google profile; the page links for the core services live in the sections above.
+const additionalServices: { title: string; description: string }[] = [
   {
     title: 'Window Tinting',
     description:
@@ -60,7 +56,7 @@ const schema = {
 }
 
 // Group pages by service
-const serviceGroups = (Object.keys(serviceMeta) as Array<keyof typeof serviceMeta>).map((key) => ({
+const serviceGroups = serviceOrder.map((key) => ({
   key,
   meta: serviceMeta[key],
   cities: pageContent.filter((p) => p.serviceKey === key),
@@ -82,8 +78,8 @@ export default function ServicesPage() {
             Truck &amp; Auto <span className="text-accent-text">Services</span> in Lockport, LA
           </h1>
           <p className="text-chrome-dark text-lg max-w-2xl mx-auto leading-relaxed">
-            From 2-inch level kits to full ground-up custom builds — here&apos;s everything Elite Custom Automotive
-            handles for truck owners and drivers across Lafourche and Terrebonne Parish.
+            Lift kits, tires and rims, everyday auto repair, engine rebuilds and transmission replacement, all out of
+            our shop at 5609 Hwy 1 in Lockport.
           </p>
         </div>
       </section>
@@ -127,8 +123,11 @@ export default function ServicesPage() {
                   ))}
                 </ul>
 
-                <p className="text-accent-text font-display uppercase tracking-widest text-xs mb-3">Available In</p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <p className="text-chrome-dark leading-relaxed mb-6">{group.meta.summary}</p>
+                {group.cities.length > 1 && (
+                  <p className="text-accent-text font-display uppercase tracking-widest text-xs mb-3">Available In</p>
+                )}
+                <div className={`grid grid-cols-1 gap-3 ${group.cities.length > 1 ? 'sm:grid-cols-3' : 'sm:max-w-xs'}`}>
                   {group.cities.map((p) => (
                     <Link
                       key={p.slug}
@@ -136,7 +135,7 @@ export default function ServicesPage() {
                       className="group bg-primary-light border border-primary-light hover:border-accent rounded-sm p-4 transition-colors"
                     >
                       <span className="text-chrome font-display uppercase tracking-wider text-sm flex items-center justify-between">
-                        {p.city}, LA
+                        {group.cities.length > 1 ? `${p.city}, LA` : `${group.meta.shortName} in ${p.city}`}
                         <svg className="w-4 h-4 text-accent-text group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                         </svg>
@@ -154,17 +153,16 @@ export default function ServicesPage() {
       <section className="section-padding bg-primary" aria-labelledby="additional-heading">
         <div className="container-wide">
           <div className="text-center mb-12 max-w-2xl mx-auto">
-            <p className="section-label">Also In-Shop</p>
+            <p className="section-label">Also at the Shop</p>
             <h2 id="additional-heading" className="text-4xl text-chrome mt-3">
               Additional <span className="text-accent-text">Services</span>
             </h2>
             <p className="text-chrome-dark mt-4 leading-relaxed">
-              Beyond the custom build work, Elite also handles the day-to-day maintenance and finishing services
-              your vehicle needs.
+              Finishing work available at the same Lockport location.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {additionalServices.map((service) => (
               <article key={service.title} className="bg-primary-light border border-primary-light rounded-sm p-7">
                 <h3 className="text-chrome text-xl mb-3">{service.title}</h3>

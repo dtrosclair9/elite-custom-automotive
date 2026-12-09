@@ -8,7 +8,7 @@ import ScheduleButton from '@/components/ScheduleButton'
 export const metadata: Metadata = {
   title: { absolute: 'Elite Custom Automotive | Lift Kits & Auto Repair in Lockport, LA' },
   description:
-    'Lockport, LA shop for custom lift kits, engine rebuilds, transmission swaps, and custom wheels and tires. Honest work from owner Colin Richard. Call now.',
+    'Lockport, LA shop for lift kits, engine and transmission work, tires and rims, and everyday auto repair. Honest work from owner Colin Richard. Call now.',
   openGraph: {
     title: 'Elite Custom Automotive | Lift Kits & Auto Repair in Lockport, LA',
     description:
@@ -24,7 +24,7 @@ const featuredServices = [
     title: 'Lift Kits & Suspension',
     tagline: 'BDS, Cognito, Superlift & more',
     description:
-      'Custom suspension lifts from 2" leveling kits to 8"+ big-lift builds. Certified installer for BDS, Cognito, and Superlift — and we install other top suspension brands on Ford, Chevy, GMC, RAM and Jeep.',
+      'Custom suspension lifts from 2" leveling kits to 8"+ big-lift builds. We install BDS, Cognito, Superlift and other top suspension brands on Ford, Chevy, GMC, RAM and Jeep.',
     href: '/services/lift-kits-suspension-lockport-la',
     icon: (
       <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -33,29 +33,28 @@ const featuredServices = [
     ),
   },
   {
-    title: 'Engine Rebuilds & Transmission Service',
-    tagline: 'Engine swaps, full rebuilds, transmission swaps',
+    title: 'Tires & Rims',
+    tagline: 'Sold and installed in Lockport',
     description:
-      'Complete engine builds, engine swaps, performance upgrades, and full transmission swap installs. No internal transmission rebuilds — we replace the whole unit when needed for cleaner pricing and longer reliability.',
-    href: '/services/engine-rebuild-transmission-service-lockport-la',
-    icon: (
-      <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Custom Wheels & Tires',
-    tagline: 'Forged wheels, mud terrains, fitment',
-    description:
-      'Aftermarket wheels and tires sized right for your build. We mount, balance, and dial in the perfect stance on lifted trucks, daily drivers, and show builds.',
-    href: '/services/custom-wheels-tires-lockport-la',
+      'Tires and rims sold and installed at the shop, from a replacement set on your daily driver to a full wheel and tire package. Touchless mounting, Road Force balancing, TPMS service and alignment.',
+    href: '/services/tires-rims-lockport-la',
     icon: (
       <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <circle cx="12" cy="12" r="9" strokeWidth={1.5} />
         <circle cx="12" cy="12" r="3" strokeWidth={1.5} />
         <path strokeLinecap="round" strokeWidth={1.5} d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M5.6 18.4l4.2-4.2M14.2 9.8l4.2-4.2" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Auto Repair',
+    tagline: 'Oil changes, brakes, AC, diagnostics',
+    description:
+      'Everyday repair and maintenance on the vehicle you drive to work: oil changes, brakes, car AC, check engine lights, batteries and electrical, tune-ups, steering and suspension.',
+    href: '/services/auto-repair-lockport-la',
+    icon: (
+      <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.7 6.3a4 4 0 00-5.2 5.2L3.6 17.4a1.5 1.5 0 002.1 2.1l5.9-5.9a4 4 0 005.2-5.2l-2.5 2.5-2.1-.5-.5-2.1 2.5-2.5z" />
       </svg>
     ),
   },
@@ -65,28 +64,24 @@ const reviews = [
   {
     name: 'Holden Landry',
     rating: 5,
-    date: '2 months ago',
     body: 'Colin & his team are top notch service. Brought both of my vehicles in for some PM work. They diagnosed them both and work that could be done in the future that fits my budget. Super pumped our area has this level of service & business. Highly recommend these guys for anything automotive.',
     service: 'Diagnostics • Brakes • Oil change',
   },
   {
     name: 'Brutus Van Hammer',
     rating: 5,
-    date: '2 months ago',
-    body: 'Service done right. Very knowledgeable staff, genuine, honest, and family oriented. They have my business. From small to big; they can handle it all.',
+    body: '…Very knowledgeable staff, genuine, honest, and family oriented. They have my business. From small to big; they can handle it all.',
     service: 'Transmission',
   },
   {
     name: 'Adam Plaisance',
     rating: 5,
-    date: '3 weeks ago',
     body: 'Called them on a Friday, they took my truck on short notice and had me fixed up and back on the road by Saturday afternoon. Highly recommend them.',
     service: 'Brakes',
   },
   {
     name: 'Jacob Foret',
     rating: 5,
-    date: '1 month ago',
     body: 'The team at Elite always gets me fix up quick fast and in a hurry!!! Thank yall',
     service: 'Repair',
   },
@@ -107,7 +102,7 @@ const schema = {
       '@id': 'https://elitecustomauto.co/#business',
       name: 'Elite Custom Automotive LLC',
       description:
-        "Lockport, Louisiana's shop for custom lift kits, suspension upgrades, engine rebuilds, transmission swap service, custom wheels and tires, and full-service auto repair. Owned by Colin Richard, also the owner of CTR Pro Coat ceramic coating.",
+        "Lockport, Louisiana shop for lift kits and suspension, tires and rims, auto repair and maintenance, engine rebuilds and swaps, and transmission replacement. Owned by Colin Richard, also the owner of CTR Pro Coat ceramic coating.",
       url: 'https://elitecustomauto.co',
       telephone: '+1-985-258-3831',
       email: 'elitecustomautollc@gmail.com',
@@ -148,10 +143,11 @@ const schema = {
         '@type': 'OfferCatalog',
         name: 'Automotive Services',
         itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Custom Lift Kits & Suspension' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Engine Rebuilds & Transmission Service' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Custom Wheels & Tires' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Auto Repair & Maintenance' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Custom Lift Kits & Suspension', url: 'https://elitecustomauto.co/services/lift-kits-suspension-lockport-la' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tires & Rims', url: 'https://elitecustomauto.co/services/tires-rims-lockport-la' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Auto Repair & Maintenance', url: 'https://elitecustomauto.co/services/auto-repair-lockport-la' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Engine Rebuilds & Swaps', url: 'https://elitecustomauto.co/services/engine-rebuild-lockport-la' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Transmission Replacement', url: 'https://elitecustomauto.co/services/transmission-replacement-lockport-la' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Window Tinting' } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Ceramic Coating' } },
         ],
@@ -188,7 +184,7 @@ export default function HomePage() {
             </div>
             <div className="py-3 sm:py-0 px-4">
               <p className="font-display uppercase tracking-widest text-xl">BDS · Cognito & More</p>
-              <p className="text-sm font-medium text-white/80">Certified Lift Installer · All Brands Welcome</p>
+              <p className="text-sm font-medium text-white/80">Lift Kit Installs · All Brands Welcome</p>
             </div>
             <div className="py-3 sm:py-0 px-4">
               <p className="font-display uppercase tracking-widest text-xl">5.0 ★ Rated</p>
@@ -202,13 +198,13 @@ export default function HomePage() {
       <section className="section-padding bg-primary" aria-labelledby="services-heading">
         <div className="container-wide">
           <div className="text-center mb-16 max-w-3xl mx-auto">
-            <p className="section-label">What We Build</p>
+            <p className="section-label">Shop Services</p>
             <h2 id="services-heading" className="text-4xl md:text-5xl text-chrome mt-3 mb-5">
-              What We Specialize In
+              What We Do in Lockport
             </h2>
             <p className="text-chrome-dark text-lg leading-relaxed">
-              From mild to wild — Elite Custom Automotive specializes in the three things that turn a truck
-              from stock to standout. Click any service to see what we offer in your city.
+              Lift kits are what we&apos;re known for. We also sell and install tires and rims, handle everyday
+              auto repair, and take on engine rebuilds and transmission replacement, all at the shop on Hwy 1.
             </p>
           </div>
 
@@ -231,6 +227,36 @@ export default function HomePage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </span>
+              </Link>
+            ))}
+          </div>
+
+          {/* Engine and transmission pages (Lockport) */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              {
+                title: 'Engine Rebuilds & Swaps',
+                body: 'Full engine rebuilds and engine swaps at the Lockport shop.',
+                href: '/services/engine-rebuild-lockport-la',
+              },
+              {
+                title: 'Transmission Replacement',
+                body: 'Complete replacement units installed. We do not do internal rebuilds.',
+                href: '/services/transmission-replacement-lockport-la',
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group bg-primary-light/60 border border-primary-light hover:border-accent rounded-sm px-8 py-6 flex items-center justify-between gap-6 transition-colors"
+              >
+                <span>
+                  <span className="block text-chrome font-display uppercase tracking-wider text-xl">{item.title}</span>
+                  <span className="mt-1 block text-chrome-dark text-sm leading-relaxed">{item.body}</span>
+                </span>
+                <svg className="w-5 h-5 shrink-0 text-accent-text group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
               </Link>
             ))}
           </div>
@@ -344,7 +370,7 @@ export default function HomePage() {
                 <p className="text-chrome leading-relaxed mb-5 font-light italic">&ldquo;{r.body}&rdquo;</p>
                 <div className="border-t border-primary-light pt-4">
                   <p className="text-chrome font-display uppercase tracking-wider text-sm">{r.name}</p>
-                  <p className="text-chrome-dark text-xs mt-1">{r.service} • {r.date}</p>
+                  <p className="text-chrome-dark text-xs mt-1">{r.service}</p>
                 </div>
               </article>
             ))}

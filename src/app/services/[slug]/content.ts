@@ -1,22 +1,58 @@
+// Service page content. Lift kits are the money maker and keep their original copy and three city pages.
+// Tires, auto repair, engine and transmission are Lockport-only pages (rebuilt 2026-12-08 from rank data:
+// Elite isn't in the Houma/Thibodaux map results for them, and the old city pages leaned on invented detail).
+//
+// CLAIM RULE for everything below: only what Colin has confirmed (site intake, his Google Business Profile
+// service list, or Dayne). No prices, turnaround times, counts, warranty terms or brand stock until Colin
+// confirms them. Reviews are word for word from Google.
+
+export type ServiceKey = 'lift-kits' | 'tires' | 'auto-repair' | 'engine' | 'transmission'
+
+export type ServiceSection = {
+  id: string
+  // Short label for the jump links under the hero
+  label: string
+  heading: string
+  paragraphs: string[]
+  image?: { src: string; alt: string }
+  bullets?: string[]
+  // Safety or scope note shown under the bullets
+  note?: string
+  links?: { label: string; href: string }[]
+}
+
 export type ServicePageData = {
   slug: string
-  serviceKey: 'lift-kits' | 'engine-trans' | 'wheels'
+  serviceKey: ServiceKey
   serviceName: string
   serviceShort: string
   city: string
   parish: string
   cityIntro: string
-  localContext: string
+  // Lift pages use localContext + the shared whyChoose cards. Shop-service pages use sections instead.
+  localContext?: string
+  sections?: ServiceSection[]
   faqs: { q: string; a: string }[]
   metaTitle: string
   metaDescription: string
+  // Real Google reviews only (copied word for word). Never write or paraphrase one.
+  reviews?: { name: string; body: string; service: string }[]
 }
 
-export const serviceMeta: Record<ServicePageData['serviceKey'], {
+// Order used by the services hub and homepage.
+export const serviceOrder: ServiceKey[] = ['lift-kits', 'tires', 'auto-repair', 'engine', 'transmission']
+
+export const serviceMeta: Record<ServiceKey, {
   shortName: string
   fullName: string
   heroImage: string
+  heroAlt?: string
+  // One-line summary for the hub, homepage and menu. Confirmed facts only.
+  summary: string
+  // Who the "Why choose" heading speaks to (lift template only). Defaults to "Truck Owners".
+  audience?: string
   whyChoose: { title: string; body: string }[]
+  // Hub highlights (and the lift template's "What we do" list)
   whatsIncluded: string[]
   relatedServices: { label: string; href: string }[]
 }> = {
@@ -24,9 +60,10 @@ export const serviceMeta: Record<ServicePageData['serviceKey'], {
     shortName: 'Lift Kits & Suspension',
     fullName: 'Custom Lift Kit & Suspension Installation',
     heroImage: '/images/service-lift-kits.jpg',
+    summary: 'Leveling kits to big lifts, with alignment after every install.',
     whyChoose: [
       {
-        title: 'Certified BDS, Cognito & Superlift Installer',
+        title: 'BDS, Cognito & Superlift Installs',
         body: 'We install the lift kits truck owners actually want — BDS, Cognito, Superlift and other top-tier suspension brands. Manufacturer-spec torque, proper alignment, and zero shortcuts on every install.',
       },
       {
@@ -53,82 +90,81 @@ export const serviceMeta: Record<ServicePageData['serviceKey'], {
       'Track bar and steering corrections',
     ],
     relatedServices: [
-      { label: 'Custom Wheels & Tires', href: '/services/custom-wheels-tires-lockport-la' },
-      { label: 'Engine & Transmission Work', href: '/services/engine-rebuild-transmission-service-lockport-la' },
+      { label: 'Tires & Rims', href: '/services/tires-rims-lockport-la' },
+      { label: 'Engine Rebuilds & Swaps', href: '/services/engine-rebuild-lockport-la' },
     ],
   },
-  'engine-trans': {
-    shortName: 'Engine Rebuilds & Transmission Service',
-    fullName: 'Engine Rebuilds & Transmission Service',
+  tires: {
+    shortName: 'Tires & Rims',
+    fullName: 'Tires & Rims, Sold and Installed',
+    heroImage: '/images/wheel-silver-toyo.jpg',
+    heroAlt: 'All-terrain tire on a silver rim, installed at Elite Custom Automotive in Lockport, LA',
+    summary: 'Tires and rims sold and installed, from a replacement set to a custom wheel package.',
+    whyChoose: [],
+    whatsIncluded: [
+      'Tire sales and installation',
+      'Rim sales, replacement sets to custom wheels',
+      'Touchless tire mounting',
+      'Road Force balancing',
+      'TPMS sensor service',
+      'Front-end alignment in the shop',
+    ],
+    relatedServices: [
+      { label: 'Auto Repair', href: '/services/auto-repair-lockport-la' },
+      { label: 'Lift Kits & Suspension', href: '/services/lift-kits-suspension-lockport-la' },
+    ],
+  },
+  'auto-repair': {
+    shortName: 'Auto Repair',
+    fullName: 'Auto Repair & Maintenance',
+    heroImage: '/images/engine-corvette-z06.jpg',
+    heroAlt: 'Car on the lift with the hood up for repair at Elite Custom Automotive in Lockport, LA',
+    summary: 'Oil changes, brakes, AC, check engine lights, batteries and electrical, tune-ups.',
+    whyChoose: [],
+    whatsIncluded: [
+      'Oil changes and filters',
+      'Brake repair',
+      'Car AC repair',
+      'Check engine light diagnostics',
+      'Battery and electrical work',
+      'Tune-ups, steering and suspension',
+    ],
+    relatedServices: [
+      { label: 'Tires & Rims', href: '/services/tires-rims-lockport-la' },
+      { label: 'Engine Rebuilds & Swaps', href: '/services/engine-rebuild-lockport-la' },
+      { label: 'Transmission Replacement', href: '/services/transmission-replacement-lockport-la' },
+    ],
+  },
+  engine: {
+    shortName: 'Engine Rebuilds & Swaps',
+    fullName: 'Engine Rebuilds & Engine Swaps',
     heroImage: '/images/service-engine.jpg',
-    whyChoose: [
-      {
-        title: 'Complete Engine Builds & Swaps',
-        body: 'From bottom-end rebuilds to LS swaps to Cummins and Power Stroke work — we tear down, machine-check, and reassemble engines properly. No reused gaskets, no shortcuts on tolerances.',
-      },
-      {
-        title: 'Full Transmission Swaps & Fluid Service',
-        body: 'We don\'t do internal transmission rebuilds — we do full transmission swaps when yours is finished, and we handle fluid changes and diagnostics to keep good transmissions healthy. Honest answer either way.',
-      },
-      {
-        title: 'Honest Diagnostics First',
-        body: 'Before any major work, we diagnose the actual problem. Sometimes it\'s a $200 fix, not a $4,000 rebuild. Customers tell us they appreciate the straight answer either way.',
-      },
-      {
-        title: 'Performance Upgrades Available',
-        body: 'Building for more power? We handle cam swaps, stroker kits, forged internals, tunes, and supporting mods. Daily-driver streetable to weekend warrior — we build it to match how you actually drive.',
-      },
-    ],
+    heroAlt: 'V8 engine in the bay of a truck at Elite Custom Automotive in Lockport, LA',
+    summary: 'Full engine rebuilds and engine swaps at the Lockport shop.',
+    whyChoose: [],
     whatsIncluded: [
-      'Full engine teardowns and rebuilds',
-      'Engine swaps (LS, Coyote, Cummins, Power Stroke, more)',
-      'Full transmission swap installs',
-      'Transmission fluid service and diagnostics',
-      'Head gasket, timing chain, and seal repairs',
-      'Diagnostic scans and compression testing',
-      'Performance cam, head, and intake upgrades',
-      'Cooling system upgrades and overhauls',
+      'Full engine rebuilds',
+      'Engine swaps',
     ],
     relatedServices: [
-      { label: 'Lift Kits & Suspension', href: '/services/lift-kits-suspension-lockport-la' },
-      { label: 'Custom Wheels & Tires', href: '/services/custom-wheels-tires-lockport-la' },
+      { label: 'Transmission Replacement', href: '/services/transmission-replacement-lockport-la' },
+      { label: 'Auto Repair', href: '/services/auto-repair-lockport-la' },
     ],
   },
-  wheels: {
-    shortName: 'Custom Wheels & Tires',
-    fullName: 'Custom Wheels & Tire Fitment',
-    heroImage: '/images/service-wheels.jpg',
-    whyChoose: [
-      {
-        title: 'Right Fitment the First Time',
-        body: 'We know which wheels fit which trucks at which lift heights — and what rubs when you turn or hit a bump. We\'ll save you from buying the wrong setup and pay for it twice.',
-      },
-      {
-        title: 'Top Brands, Real Stock',
-        body: 'Forged and cast wheels from Fuel, American Force, Method, Moto Metal, KMC, and other proven brands. Mud terrains, all terrains, and street tires from Toyo, Nitto, BFG, Cooper and more.',
-      },
-      {
-        title: 'Precision Mounting & Balancing',
-        body: 'We mount on touchless machines that don\'t scratch your wheels, balance with Road Force when needed, and torque to spec. Your steering wheel won\'t shake at 70 mph.',
-      },
-      {
-        title: 'TPMS & Lug Hardware Included',
-        body: 'TPMS sensor service, new lug nuts when needed, hub-centric rings for proper centering. The little details that make a wheel package actually right.',
-      },
-    ],
+  transmission: {
+    shortName: 'Transmission Replacement',
+    fullName: 'Transmission Replacement',
+    heroImage: '/images/truck-grey-f250-shop.jpg',
+    heroAlt: 'Grey Ford F-250 on the lift inside the Elite Custom Automotive shop in Lockport, LA',
+    summary: 'Complete replacement units installed. No internal rebuilds.',
+    whyChoose: [],
     whatsIncluded: [
-      'Forged and cast aftermarket wheels',
-      'Mud-terrain, all-terrain, street and performance tires',
-      'Touchless mounting and Road Force balancing',
-      'Fitment consultation for your lift and truck combo',
-      'TPMS sensor service and reprogramming',
-      'Lug nut and spline-drive hardware',
-      'Hub-centric rings and spacers',
-      'Trailer and dually wheel packages',
+      'Complete transmission replacement',
+      'Unit options quoted for your vehicle',
     ],
     relatedServices: [
-      { label: 'Lift Kits & Suspension', href: '/services/lift-kits-suspension-lockport-la' },
-      { label: 'Engine & Transmission Work', href: '/services/engine-rebuild-transmission-service-lockport-la' },
+      { label: 'Engine Rebuilds & Swaps', href: '/services/engine-rebuild-lockport-la' },
+      { label: 'Auto Repair', href: '/services/auto-repair-lockport-la' },
     ],
   },
 }
@@ -159,6 +195,21 @@ export const cityMeta: Record<string, {
   },
 }
 
+const SHOP_FAQ_WHERE = (service: string) => ({
+  q: `Where is your ${service} shop in Lockport?`,
+  a: 'Elite Custom Automotive is at 5609 Hwy 1 (LA-1) in Lockport, LA 70374, in Lafourche Parish. Call (985) 258-3831 before you come so we know what you need.',
+})
+
+const SHOP_FAQ_HOURS = {
+  q: 'What are your hours?',
+  a: 'Monday through Friday, 7:30 a.m. to 5 p.m. Call (985) 258-3831 during those hours to talk to the shop.',
+}
+
+const REVIEW_HOLDEN = { name: 'Holden Landry', service: 'Diagnostics, brakes, oil change', body: 'Colin & his team are top notch service. Brought both of my vehicles in for some PM work. They diagnosed them both and work that could be done in the future that fits my budget. Super pumped our area has this level of service & business. Highly recommend these guys for anything automotive.' }
+const REVIEW_ADAM = { name: 'Adam Plaisance', service: 'Brakes', body: 'Called them on a Friday, they took my truck on short notice and had me fixed up and back on the road by Saturday afternoon. Highly recommend them.' }
+const REVIEW_JACOB = { name: 'Jacob Foret', service: 'Repair', body: 'The team at Elite always gets me fix up quick fast and in a hurry!!! Thank yall' }
+const REVIEW_BRUTUS = { name: 'Brutus Van Hammer', service: 'Transmission', body: '…Very knowledgeable staff, genuine, honest, and family oriented. They have my business. From small to big; they can handle it all.' }
+
 export const pageContent: ServicePageData[] = [
   // ── LIFT KITS ────────────────────────────────────────────────
   {
@@ -169,10 +220,10 @@ export const pageContent: ServicePageData[] = [
     city: 'Lockport',
     parish: 'Lafourche Parish',
     cityIntro:
-      'Elite Custom Automotive is Lockport\'s lift kit and suspension shop, backed by owner Colin Richard\'s decade-plus of custom shop experience from sister business CTR Pro Coat. From 2-inch level kits on daily drivers to full 8-inch big-lift builds on Ford, Chevy, GMC, RAM and Jeep — we handle suspension work that holds up to South Louisiana driving and looks right doing it. Certified installers for BDS, Cognito, and Superlift right here at 5609 Hwy 1.',
+      'Elite Custom Automotive is Lockport\'s lift kit and suspension shop, backed by owner Colin Richard\'s decade-plus of custom shop experience from sister business CTR Pro Coat. From 2-inch level kits on daily drivers to full 8-inch big-lift builds on Ford, Chevy, GMC, RAM and Jeep — we handle suspension work that holds up to South Louisiana driving and looks right doing it. BDS, Cognito, and Superlift kits installed right here at 5609 Hwy 1.',
     metaTitle: 'Lift Kits & Suspension in Lockport, LA | Elite Custom Automotive',
     metaDescription:
-      'Custom lift kit installation in Lockport, LA. BDS, Cognito, Superlift certified installer. Suspension work for Ford, Chevy, GMC, RAM, Jeep. Call (985) 258-3831.',
+      'Custom lift kit installation in Lockport, LA. BDS, Cognito and Superlift kits installed. Suspension work for Ford, Chevy, GMC, RAM, Jeep. Call (985) 258-3831.',
     localContext:
       'Lockport drivers don\'t have to drive anywhere — Elite Custom Automotive\'s lift kit and suspension shop sits at 5609 Hwy 1, between the LA-1/LA-308 split and the Bayou Lafourche locks. We\'re the same shop the Lockport Lock and Dam crowd, the sugar mill workers, and the LA-1-to-Grand-Isle commuters bring their trucks to. If you live in town, on the LA-308 side, or down toward Larose and Cut Off, we\'re a 5–15 minute drive. The Ford F-250 Super Duty, GM 2500HD, and Ram 2500 dominate the local lifted-truck scene around here — and the local terrain (cane field gravel access roads, the LA-1 curves at Larose, the bridges crossing Bayou Lafourche) shapes how a lift kit needs to ride. We tune every install for that: enough lift to clear 35s or 37s, enough geometry correction to stay stable on the LA-1 straightaways, and enough alignment finesse to keep tires from feathering after a month of bayou-road potholes. Sugar cane harvest season puts extra weight on truck suspensions hauling field equipment — we handle the leveling kits and overload spring upgrades that keep work trucks usable through October and November. Stop by the shop or call (985) 258-3831 to talk specs before you buy parts. We\'d rather help you spec the right kit upfront than fix the wrong setup three weeks later.',
     faqs: [
@@ -180,7 +231,7 @@ export const pageContent: ServicePageData[] = [
       { q: 'Do you handle alignment after the lift, or do I need to go somewhere else?', a: 'We do full thrust-angle alignment in-shop after every lift install. That\'s not an upsell — it\'s mandatory for the suspension geometry to ride right. You drive in for the lift, you drive out aligned.' },
       { q: 'Will a lift void my factory warranty?', a: 'It can — but only on parts directly related to the suspension and drivetrain, and only if the failure is directly tied to the lift. Federal Magnuson-Moss law protects you from blanket "lift voids the whole warranty" claims. For warranty coverage on the lift kit parts themselves (BDS, Cognito, Superlift), you\'ll work directly with the brand — we\'ll give you the install paperwork and part numbers you need to file a claim.' },
       { q: 'I drive a 2024 F-250. What lift size can I actually run for daily LA-1 driving?', a: 'Anything up to a 6" kit on 37s is comfortable for daily LA-1 driving with no axle modifications. Once you push 8"+ you\'ll want re-gearing and driveshaft work to keep highway cruising smooth. We\'ll walk through what fits your specific truck during the free quote.' },
-      { q: 'Do I need to bring my own parts or do you stock them?', a: 'We stock and order. We\'re certified installers for BDS, Cognito, and Superlift. You can bring your own parts, but we charge a higher labor rate for them. Parts warranties are handled directly with the manufacturer — we\'ll provide the install paperwork and part numbers you need.' },
+      { q: 'Do I need to bring my own parts or do you stock them?', a: 'We stock and order. We install BDS, Cognito, Superlift and other brands. You can bring your own parts, but we charge a higher labor rate for them. Parts warranties are handled directly with the manufacturer — we\'ll provide the install paperwork and part numbers you need.' },
     ],
   },
   {
@@ -191,12 +242,12 @@ export const pageContent: ServicePageData[] = [
     city: 'Houma',
     parish: 'Terrebonne Parish',
     cityIntro:
-      'Looking for a lift kit installer in Houma? Elite Custom Automotive is a short drive up LA-1 in Lockport, and we\'re the shop Houma truck owners trust for serious suspension work. BDS, Cognito, and Superlift certified — we build lifted Ford, Chevy, GMC, RAM and Jeep trucks the right way, with proper alignment and driveline correction included.',
+      'Looking for a lift kit installer in Houma? Elite Custom Automotive is a short drive up LA-1 in Lockport, and we\'re the shop Houma truck owners trust for serious suspension work. We install BDS, Cognito, and Superlift kits and build lifted Ford, Chevy, GMC, RAM and Jeep trucks the right way, with proper alignment and driveline correction included.',
     metaTitle: 'Lift Kits in Houma, LA | Elite Custom Automotive',
     metaDescription:
       'Houma\'s trusted lift kit installer, a short drive up LA-1 in Lockport. BDS, Cognito, Superlift kits installed with full alignment. Call (985) 258-3831.',
     localContext:
-      'For Houma drivers, Elite Custom Automotive is a 19-mile, 23-minute run up LA-24 and LA-1 — closer than driving across town to a Houma chain shop, and miles ahead of the dealership. We see customers from Bayou Cane, Houma East, Broadmoor, Ellendale, and Schriever; the LA-24 corridor makes the trip painless. Houma\'s lifted-truck culture is heavy. The oilfield is the local economy, and oilfield supervisors, fabricators, and offshore-rotation guys are buying serious trucks: lifted Ford F-250 Power Strokes, Ram 2500 Cummins, GMC Sierra Denali HDs. Most want a clean 4–6" lift with the right wheel and tire combo, alignment dialed in, and steering stabilization that survives the trip back from the Port of Houma. We\'ve installed BDS, Cognito, and Superlift kits on dozens of Houma-based work trucks and weekend builds. The shop\'s also a step up from what\'s available in Bayou Cane: we don\'t subcontract, we don\'t reuse hardware, and we don\'t pad the bill with "diagnostic fees" on top of the install. Real torque specs, factory alignment, and certified-installer paperwork so any brand-level warranty claim is straightforward. If you\'re tired of the dealership runaround on a simple level kit, or you\'ve been quoted a price by a Houma shop that doesn\'t match what\'s actually on the invoice, run it by us. (985) 258-3831. Free quotes, no pressure.',
+      'For Houma drivers, Elite Custom Automotive is a 19-mile, 23-minute run up LA-24 and LA-1 — closer than driving across town to a Houma chain shop, and miles ahead of the dealership. We see customers from Bayou Cane, Houma East, Broadmoor, Ellendale, and Schriever; the LA-24 corridor makes the trip painless. Houma\'s lifted-truck culture is heavy. The oilfield is the local economy, and oilfield supervisors, fabricators, and offshore-rotation guys are buying serious trucks: lifted Ford F-250 Power Strokes, Ram 2500 Cummins, GMC Sierra Denali HDs. Most want a clean 4–6" lift with the right wheel and tire combo, alignment dialed in, and steering stabilization that survives the trip back from the Port of Houma. We\'ve installed BDS, Cognito, and Superlift kits on dozens of Houma-based work trucks and weekend builds. The shop\'s also a step up from what\'s available in Bayou Cane: we don\'t subcontract, we don\'t reuse hardware, and we don\'t pad the bill with "diagnostic fees" on top of the install. Real torque specs, factory alignment, and install paperwork so any brand-level warranty claim is straightforward. If you\'re tired of the dealership runaround on a simple level kit, or you\'ve been quoted a price by a Houma shop that doesn\'t match what\'s actually on the invoice, run it by us. (985) 258-3831. Free quotes, no pressure.',
     faqs: [
       { q: 'How long is the drive from Houma to your Lockport shop?', a: '19 miles, about 23 minutes via LA-24 and LA-1. From Bayou Cane and East Houma you\'re looking at the same range. We open at 7:30am so you can drop off before work if you\'re heading offshore.' },
       { q: 'I work offshore on a 14/7 rotation. Can you turn my truck around inside a week?', a: 'Yes — for most leveling and 4–6" lift kits, drop-off on a Monday means pickup by Friday at the latest. Big-lift builds (8"+ with re-gearing) need closer to two weeks. Let us know your rotation schedule when you book and we\'ll prioritize the timeline.' },
@@ -213,12 +264,12 @@ export const pageContent: ServicePageData[] = [
     city: 'Thibodaux',
     parish: 'Lafourche Parish',
     cityIntro:
-      'Thibodaux drivers looking for a lift kit installer who actually knows what they\'re doing make the short drive down LA-1 to Elite Custom Automotive in Lockport. We\'re certified for BDS, Cognito, and Superlift, and we handle everything from 2-inch level kits to massive 8"+ big-lift builds. Proper alignment, fitment, and driveline correction included — not added on at pickup.',
+      'Thibodaux drivers looking for a lift kit installer who actually knows what they\'re doing make the short drive down LA-1 to Elite Custom Automotive in Lockport. We install BDS, Cognito, and Superlift kits and handle everything from 2-inch level kits to massive 8"+ big-lift builds. Proper alignment, fitment, and driveline correction included — not added on at pickup.',
     metaTitle: 'Lift Kits in Thibodaux, LA | Elite Custom Automotive',
     metaDescription:
-      'Thibodaux truck owners trust Elite Custom Automotive for lift kit installation. BDS, Cognito, Superlift certified. Just down LA-1 in Lockport. Call (985) 258-3831.',
+      'Thibodaux truck owners trust Elite Custom Automotive for lift kit installation. BDS, Cognito and Superlift kits installed. Just down LA-1 in Lockport. Call (985) 258-3831.',
     localContext:
-      'Thibodaux is a quick 16-mile run down LA-1 to our Lockport shop — about 20 minutes door to door from Acadia Plantation, downtown Thibodaux, or the Audubon Avenue corridor. We\'re closer than driving to a Houma chain shop and a lot more honest than the dealership. Thibodaux\'s truck scene is split: there\'s the daily-driver crowd from Nicholls State and the Thibodaux Medical Center who want a clean level kit and a wheel/tire upgrade, and there\'s the lifted-truck crowd from Lafourche Crossing, The Settlement at Live Oak, and the LA-308 neighborhoods running 6–8" big-lift Cummins and Power Stroke builds. We handle both. For the daily-driver crowd, a 2–3" leveling kit and the right wheel and tire combo gets you the look without sacrificing your ride or wearing out your CV joints. For the big-lift crowd, we\'re certified on BDS, Cognito, and Superlift — full kits with the supporting hardware (steering stabilizers, drop brackets, driveshaft work where needed). We also see a lot of Thibodaux customers because we\'re an honest second opinion. Got quoted $6,500 for a lift at a chain shop? Drive it down — we\'ll walk through the parts list, tell you what\'s necessary, what\'s marked up, and what\'s worth doing differently. Free quote, no pressure. Call (985) 258-3831.',
+      'Thibodaux is a quick 16-mile run down LA-1 to our Lockport shop — about 20 minutes door to door from Acadia Plantation, downtown Thibodaux, or the Audubon Avenue corridor. We\'re closer than driving to a Houma chain shop and a lot more honest than the dealership. Thibodaux\'s truck scene is split: there\'s the daily-driver crowd from Nicholls State and the Thibodaux Medical Center who want a clean level kit and a wheel/tire upgrade, and there\'s the lifted-truck crowd from Lafourche Crossing, The Settlement at Live Oak, and the LA-308 neighborhoods running 6–8" big-lift Cummins and Power Stroke builds. We handle both. For the daily-driver crowd, a 2–3" leveling kit and the right wheel and tire combo gets you the look without sacrificing your ride or wearing out your CV joints. For the big-lift crowd, we install BDS, Cognito, and Superlift full kits with the supporting hardware (steering stabilizers, drop brackets, driveshaft work where needed). We also see a lot of Thibodaux customers because we\'re an honest second opinion. Got quoted $6,500 for a lift at a chain shop? Drive it down — we\'ll walk through the parts list, tell you what\'s necessary, what\'s marked up, and what\'s worth doing differently. Free quote, no pressure. Call (985) 258-3831.',
     faqs: [
       { q: 'How long is the drive from Thibodaux to your shop?', a: 'About 16 miles, 20 minutes door-to-door via LA-1 from the Nicholls State area or Acadia Plantation. Even less from Lafourche Crossing on LA-308.' },
       { q: 'I\'m a Nicholls student. Are there lifts that work on a daily-driver budget?', a: 'Yes. A simple 2–3" leveling kit with the right wheel-tire combo runs much less than a full custom lift, gives you the look, and doesn\'t kill your ride or fuel economy. We work with student budgets — call us and we\'ll spec something honest.' },
@@ -228,139 +279,329 @@ export const pageContent: ServicePageData[] = [
     ],
   },
 
-  // ── ENGINE REBUILDS & TRANSMISSION SERVICE ───────────────────
+  // ── TIRES & RIMS (Lockport) ──────────────────────────────────
   {
-    slug: 'engine-rebuild-transmission-service-lockport-la',
-    serviceKey: 'engine-trans',
-    serviceName: 'Engine Rebuilds & Transmission Service',
-    serviceShort: 'Engine & Trans Service',
+    slug: 'tires-rims-lockport-la',
+    serviceKey: 'tires',
+    serviceName: 'Tires & Rims',
+    serviceShort: 'Tires & Rims',
     city: 'Lockport',
     parish: 'Lafourche Parish',
     cityIntro:
-      'When your engine needs serious work — or your transmission is on its way out — Elite Custom Automotive in Lockport handles it. We do full engine rebuilds, engine swaps (LS, Coyote, Cummins, Power Stroke), and full transmission swaps when a unit is finished. We don\'t do internal transmission rebuilds — we replace the whole unit so you\'re not paying twice for a teardown that might not hold. From daily drivers to towing rigs at our shop on 5609 Hwy 1.',
-    metaTitle: 'Engine Rebuilds & Transmission Service in Lockport, LA | Elite Custom Automotive',
+      "Elite Custom Automotive is a tire shop on Hwy 1 in Lockport: we sell tires and rims and install them. Come in for a replacement set on the vehicle you drive every day, or for a full wheel and tire package on a build.",
+    metaTitle: 'Tires & Rims in Lockport, LA | Elite Custom Automotive',
     metaDescription:
-      'Engine rebuilds, engine swaps, and full transmission swap service in Lockport, LA. Honest diagnostics, quality parts, fair pricing. Call (985) 258-3831.',
-    localContext:
-      'When a Lockport driver\'s engine is on its way out — or a transmission is slipping on the LA-1 bridge climb — Elite Custom Automotive at 5609 Hwy 1 is the same-town option. Local sugar cane farmers, oilfield commuters, and bayou-side daily drivers bring us everything from blown 6.0 Power Strokes to LS swaps to high-mileage Allison work trucks. We do full engine rebuilds (bottom-end, gasket, internal — proper machine work, proper torque specs) and engine swaps (LS, Coyote, Cummins). For transmissions, we don\'t do internal rebuilds. Instead, we do full transmission swaps — replacing the entire unit cleanly. That\'s an honest choice: internal trans rebuilds in South Louisiana humidity rarely hold long-term, and customers end up paying twice. A full swap is straighter pricing and lasts longer. We also handle the everyday work: timing chain replacements on Ford 6.4 Power Strokes (a common Lockport problem on older Super Duty work trucks), head gaskets on the GM 5.3 LS, full fluid services on 6L80 and 10R80 transmissions. Honest diagnostics first — we won\'t recommend a $4,000 rebuild when a $200 fix solves it, and we won\'t recommend a $200 fix when you actually need a rebuild. Drop your truck off, call (985) 258-3831, or stop in. Lockport locals usually get a same-day diagnostic appointment.',
-    faqs: [
-      { q: 'My 7.3 Power Stroke is making weird noises. Can you diagnose before quoting a rebuild?', a: 'Always. We do a full diagnostic including compression test, oil pressure check, and visual inspection before any rebuild quote. Sometimes it\'s an injector or oil cooler — sometimes it\'s bottom-end failure. You\'ll get a real answer, not a fear-priced quote.' },
-      { q: 'Why don\'t you do internal transmission rebuilds?', a: 'Internal trans rebuilds in South Louisiana climate tend to have about a 50/50 hold rate over 2–3 years. Full unit swaps are more reliable, straighter pricing, and usually within 20–30% of rebuild pricing. It\'s a more honest answer for the customer\'s wallet long-term.' },
-      { q: 'How long does a full engine rebuild take?', a: 'For a daily-driver V8 (5.3, 5.7, 6.0): 2–3 weeks once the machine work is back. Diesel rebuilds (6.7 Power Stroke, 6.6 Duramax, 6.7 Cummins): 3–5 weeks. Project trucks with custom work can run longer.' },
-      { q: 'Do you do LS swaps?', a: 'Yes — LS swaps are one of our specialties. We\'ve done LS swaps into older Chevy and GMC trucks, Jeeps, and a couple of full project builds. Talk to Colin about your specific project.' },
-      { q: 'What does a transmission swap actually include?', a: 'New transmission unit (rebuilt or reman, depending on availability and budget), new fluid, new filter, new torque converter, and a road test before delivery. Call us at (985) 258-3831 for current warranty terms on the unit and the install.' },
+      'Tires and rims sold and installed in Lockport, LA. Touchless mounting, Road Force balancing, TPMS service and alignment at 5609 Hwy 1. Call (985) 258-3831.',
+    sections: [
+      {
+        id: 'tires',
+        image: { src: '/images/wheel-black-nitto.jpg', alt: 'Black multi-spoke wheel with a Nitto mud-terrain tire on the shop floor.' },
+        label: 'Tires',
+        heading: 'Tires for the Vehicle You Drive Every Day',
+        paragraphs: [
+          "When the tread is worn down, a sidewall is cracked or bulging, or a tire won't hold air, Elite sells the replacement and puts it on at the Lockport shop. You don't have to order tires online and then find someone to mount them.",
+          "Call with your vehicle and the size printed on your current tires, and tell us how you drive: mostly highway, a lot of gravel and shell roads, or towing. We'll tell you what we can get for it and what it costs installed.",
+        ],
+      },
+      {
+        id: 'rims',
+        image: { src: '/images/wheel-green-chevy-closeup.jpg', alt: 'Front wheel of a lifted green Chevrolet 2500 with a black multi-spoke rim outside the shop.' },
+        label: 'Rims & custom wheels',
+        heading: 'Rims, From a Replacement Set to a Custom Wheel Package',
+        paragraphs: [
+          "Elite sells rims too, whether you need to replace a bent one or want a new look. On lifted and leveled trucks, the wheel and tire package has to be planned together with the lift.",
+          "Whether a rim fits depends on the bolt pattern, offset, center bore and brake clearance, and on the tire you put on it. Ask us about fit before you buy, especially for anything wider or bigger than stock.",
+        ],
+        links: [{ label: 'Lift kits and leveling kits', href: '/services/lift-kits-suspension-lockport-la' }],
+      },
+      {
+        id: 'mounting',
+        label: 'Mounting & balancing',
+        heading: 'Touchless Mounting and Road Force Balancing',
+        paragraphs: [
+          "Tires are mounted on touchless equipment, which is designed to keep the machine's tools off the face of the wheel. That matters most on painted, machined and chrome finishes.",
+          "We also do Road Force balancing. A standard balancer only spins the wheel. A Road Force machine also presses a roller against the tire to measure how it behaves under load, which helps find vibrations a standard balance can miss, especially on big, heavy truck tires.",
+        ],
+      },
+      {
+        id: 'tpms-alignment',
+        label: 'TPMS & alignment',
+        heading: 'TPMS Sensors and Alignment',
+        paragraphs: [
+          "Cars and light trucks sold in the U.S. since the 2008 model year have a tire pressure monitoring system (TPMS). Most use a sensor inside each wheel; some measure pressure indirectly. We service TPMS sensors at the shop. If you're switching to new rims, mention it when you call so we can go over the sensors for the new set.",
+          "We do front-end alignments in the shop too. If your old tires wore down on one edge, or the vehicle pulls or the steering wheel sits off-center, ask us to check the alignment so the new tires don't wear the same way.",
+        ],
+      },
+      {
+        id: 'call',
+        label: 'Before you call',
+        heading: 'What to Have Ready When You Call',
+        paragraphs: [
+          "A tire size reads like 275/65R20: 275 is the width in millimeters, 65 is the sidewall height as a percentage of that width, and 20 is the rim diameter in inches. You'll find it on the sidewall of your current tires, and the size your vehicle came with is on the sticker inside the driver's door.",
+        ],
+        bullets: [
+          'Year, make and model',
+          'The tire size off the sidewall',
+          'How you drive: highway, gravel or towing',
+          "Whether the vehicle is lifted or leveled",
+          'A photo or link if you have a rim in mind',
+        ],
+      },
     ],
-  },
-  {
-    slug: 'engine-rebuild-transmission-service-houma-la',
-    serviceKey: 'engine-trans',
-    serviceName: 'Engine Rebuilds & Transmission Service',
-    serviceShort: 'Engine & Trans Service',
-    city: 'Houma',
-    parish: 'Terrebonne Parish',
-    cityIntro:
-      'Houma drivers facing a major engine repair or a failing transmission have a better option than the dealership. Elite Custom Automotive in Lockport handles complete engine rebuilds and full transmission swap installs — diagnosed honestly and priced fairly. We don\'t do internal transmission rebuilds; we replace the whole unit when it\'s time, which is more honest and more reliable than a patch job. Short drive from Houma, with a 5.0 Google rating from real local customers.',
-    metaTitle: 'Engine Rebuilds & Transmission Service in Houma, LA | Elite Custom Automotive',
-    metaDescription:
-      'Engine rebuilds and full transmission swap service for Houma drivers. Honest diagnostics, no patch jobs. Short drive to our Lockport shop. Call (985) 258-3831.',
-    localContext:
-      'Houma\'s oilfield economy keeps trucks working hard — and eventually, even the best work truck needs a full engine rebuild or a transmission swap. Elite Custom Automotive\'s shop in Lockport is 19 miles, 23 minutes up LA-24 and LA-1 — faster than waiting weeks at a Houma dealership for an engine teardown estimate, and roughly half the price of dealership labor. We see customers from Bayou Cane, Schriever, Gray, and Houma East regularly: fleet trucks needing 6.6 Duramax rebuilds, personal trucks with blown Cummins 5.9s, and family vehicles needing a transmission swap. We do full engine rebuilds the right way — proper machine work on the heads and block, factory-spec internal tolerances, no reused gaskets, no shortcut cleanup. For transmissions, we don\'t do internal rebuilds; instead we install full reman or new transmission units. That\'s a more honest answer for Houma customers — internal rebuilds in our climate often need a second repair within 2–3 years, while a full unit swap is straighter pricing and lasts longer. Call us at (985) 258-3831 for current warranty terms on the unit and the install — terms vary by the reman supplier. We also handle the day-to-day Houma calls: head gaskets on the 5.3 LS, timing chain replacement on the 6.4 Power Stroke (a common Houma problem on older Super Duty work trucks), full fluid service on the Allison 1000 and 2500. Free diagnostic before any rebuild quote. (985) 258-3831.',
     faqs: [
-      { q: 'I drive a 6.6 Duramax fleet truck. Can you handle a full rebuild without sending it to the dealer?', a: 'Yes. We\'ve done multiple 6.6 Duramax rebuilds — bottom-end, head work, injector replacement, the whole thing. You\'ll pay roughly 40–50% less than dealer labor and get a real answer on what\'s actually broken vs. what they\'d "recommend replacing while we\'re in there."' },
-      { q: 'Why don\'t you do internal transmission rebuilds? The Houma shops do.', a: 'Internal trans rebuilds in South Louisiana climate hold long-term about 50% of the time. We\'ve watched too many customers pay $3,500 for a rebuild that fails within two years. A full unit swap is straighter pricing and more reliable long-term. Call us for current warranty terms.' },
-      { q: 'How long does an engine rebuild keep my truck out of work?', a: 'V8 gas rebuild: 2–3 weeks. Diesel rebuild (6.7 Power Stroke, 6.6 Duramax, Cummins): 3–5 weeks. We give you a real timeline upfront, including any waiting on parts or machine work.' },
-      { q: 'Do you handle fleet billing for oilfield service companies?', a: 'Call us at (985) 258-3831 to set up fleet billing for your company — we\'ll walk through the paperwork and account setup with your office.' },
-      { q: 'My Cummins has the death wobble. Is that a rebuild or a steering issue?', a: 'Death wobble is almost always a steering/suspension issue (track bar, ball joints, or worn front-end components), not an engine issue. We\'ll diagnose and quote the steering work — it\'s typically a fraction of a rebuild cost.' },
-    ],
-  },
-  {
-    slug: 'engine-rebuild-transmission-service-thibodaux-la',
-    serviceKey: 'engine-trans',
-    serviceName: 'Engine Rebuilds & Transmission Service',
-    serviceShort: 'Engine & Trans Service',
-    city: 'Thibodaux',
-    parish: 'Lafourche Parish',
-    cityIntro:
-      'Need an engine rebuild or transmission swap in Thibodaux? Elite Custom Automotive is a quick drive down LA-1 in Lockport. Full engine builds, engine swaps, and full transmission replacements — diagnosed honestly so you know whether you need a $200 fix or a $4,000 rebuild before any work starts. Note: we don\'t do internal transmission rebuilds. When a trans is done, we swap the unit cleanly — it holds longer and is straighter pricing.',
-    metaTitle: 'Engine Rebuilds & Transmission Service in Thibodaux, LA | Elite Custom Automotive',
-    metaDescription:
-      'Engine rebuilds, engine swaps, and full transmission swap service for Thibodaux drivers, a quick drive down LA-1 to our Lockport shop. Call (985) 258-3831.',
-    localContext:
-      'Thibodaux drivers facing a major engine or transmission repair have a straight shot down LA-1 to Elite Custom Automotive — 16 miles, 20 minutes from downtown Thibodaux, the Nicholls State campus area, or Acadia Plantation. We handle complete engine rebuilds and engine swaps, and we install full reman transmission units when yours is done. We don\'t do internal trans rebuilds — for Thibodaux customers especially, full unit swaps are the more honest answer because they\'re straightforward, cleaner pricing, and last longer than internal rebuilds, which in our humidity often fail again within 2–3 years. Call us at (985) 258-3831 for current warranty terms on the unit and the install. Common Thibodaux jobs: head gaskets on the 5.3 LS (a known issue on 2014–2019 Silverado and Sierra trucks driving the LA-1 commute), full engine teardown and rebuild on Cummins 5.9 and 6.7 work trucks, transmission swaps on 6L80 GM transmissions that ran hot in summer heat. We also do LS swaps for the Nicholls-area project-truck crowd — older Chevy and GMC bodies dropping in modern LS power. Real diagnostics before any rebuild quote. If you\'ve been told by a Thibodaux shop or the dealership that your truck "needs a rebuild," drive it down — sometimes it\'s an injector, sometimes it\'s an oil cooler, and sometimes it really is bottom-end. You deserve the honest answer either way. (985) 258-3831.',
-    faqs: [
-      { q: 'My truck has the 5.3 LS lifter tick. Is that always a rebuild?', a: 'Not always. Sometimes it\'s just a failed lifter or AFM issue — a $1,500 fix with the right diagnostic. Other times the cam is wiped and it really is a rebuild. We do compression and oil pressure tests before quoting anything definitive.' },
-      { q: 'I\'m at Nicholls and my Cummins died. Are you the place for a project truck?', a: 'We love project trucks. LS swaps, Cummins swaps, full custom engine setups — bring it down. We\'ll talk through the build, budget, and timeline before any wrench turns. Most Nicholls students and grads we work with are doing the build in stages, which we\'re totally good with.' },
-      { q: 'My 6L80 transmission slipped. Internal rebuild or full swap?', a: 'Almost always a full swap. Internal rebuilds on the 6L80 in our climate rarely hold past 50,000 miles. A full unit swap is more reliable and usually within 20% of rebuild pricing once you factor in the second repair you\'re likely to need. Call us at (985) 258-3831 for current warranty terms.' },
-      { q: 'How quickly can you turn around a transmission swap?', a: 'Once the unit\'s in our hands, the install is 2–3 days. Parts availability is the variable — typically 3–7 days for common 6L80, 6R80, 10R80, and Allison units.' },
-      { q: 'Do you do engine swaps for older trucks? I have a 90s C10.', a: 'Absolutely. LS swaps into older C10s, GMTs, and Jeeps are bread-and-butter work for us. Bring the truck down and we\'ll spec the swap (donor engine, harness, accessories, fuel system, cooling) before any work starts.' },
+      { q: 'Where can I buy tires and rims in Lockport?', a: 'At Elite Custom Automotive, 5609 Hwy 1 in Lockport. We sell tires and rims and install them at the shop. Call (985) 258-3831 with your vehicle and tire size.' },
+      SHOP_FAQ_HOURS,
+      { q: 'Is the shop convenient from Raceland, Larose or Cut Off?', a: 'The shop is on LA-1 in Lockport, between Raceland and Mathews to the north and Larose, Cut Off and Galliano to the south, so you can get tires without driving into Houma or Thibodaux.' },
+      { q: 'How do I find my tire size?', a: "Look on the sidewall of the tire you have now for something like 275/65R20. The size your vehicle came with is also printed on the sticker inside the driver's door. Either one is enough to start." },
+      { q: 'Do you do Road Force balancing?', a: "Yes. Road Force balancing measures how the tire and wheel behave under load, not just spinning free, which helps with vibrations a standard balance doesn't catch." },
+      { q: 'Can you check my alignment when I get new tires?', a: 'Yes, we do front-end alignments at the shop. If your old tires wore unevenly, ask us to check it so the new set lasts.' },
+      { q: 'Can you work on my tire pressure sensors?', a: "Yes, we service TPMS sensors. If you're moving to new rims, tell us when you call so we can go over sensors for the new set." },
     ],
   },
 
-  // ── CUSTOM WHEELS & TIRES ────────────────────────────────────
+  // ── AUTO REPAIR (Lockport) ───────────────────────────────────
   {
-    slug: 'custom-wheels-tires-lockport-la',
-    serviceKey: 'wheels',
-    serviceName: 'Custom Wheels & Tires',
-    serviceShort: 'Wheels & Tires',
+    slug: 'auto-repair-lockport-la',
+    serviceKey: 'auto-repair',
+    serviceName: 'Auto Repair & Maintenance',
+    serviceShort: 'Auto Repair',
     city: 'Lockport',
     parish: 'Lafourche Parish',
     cityIntro:
-      'Lockport drivers come to Elite Custom Automotive for custom wheel and tire setups that actually fit. From forged 22"+ wheels on lifted trucks to clean street setups on daily drivers, we know what fits, what rubs, and how to mount and balance it so it rides right. Brands you actually want: Fuel, American Force, Method, Moto Metal, Toyo, Nitto, and more.',
-    metaTitle: 'Custom Wheels & Tires in Lockport, LA | Elite Custom Automotive',
+      'Need a mechanic in Lockport? Elite Custom Automotive does everyday auto repair: oil changes, brakes, AC, check engine lights, batteries and electrical problems, tune-ups, and steering and suspension work. The shop is at 5609 Hwy 1, open Monday through Friday.',
+    metaTitle: 'Auto Repair in Lockport, LA | Elite Custom Automotive',
     metaDescription:
-      'Custom wheels and tires in Lockport, LA. Forged wheels, mud terrains, fitment for lifted trucks. Touchless mounting, Road Force balancing. Call (985) 258-3831.',
-    localContext:
-      'Lockport drivers grab the easiest wheel and tire upgrades because we\'re a block away from most of them — Elite Custom Automotive\'s shop sits at 5609 Hwy 1, between the locks and the LA-1/LA-308 split. Local customers walk in with everything: lifted Power Strokes wanting 22x12 forged wheels and 37" mud terrains, family Silverados looking for a cleaner street setup, sugar mill work trucks needing fresh duallies, and even Jeeps and Broncos. Lockport\'s mix of bayou-road conditions, LA-1 highway miles, and cane field gravel access roads means we don\'t just sell wheels — we spec the right wheel/tire/lift combo so your setup actually works for how you drive. The local rubber market: Toyo Open Country, Nitto Ridge Grappler, Nitto Mud Grappler, BFG KO2, and Cooper Discoverer for the trucks that mix highway and field. For street-focused setups, Toyo Proxes and Nitto NT05. Brand-wise on wheels, we run Fuel, American Force (forged for the heavy-truck crowd), Method, Moto Metal, and KMC. Touchless mounting machines so we don\'t scratch the finish, Road Force balancing on heavy mud-terrain setups, TPMS sensor programming included, and torque-to-spec lug installation. If you\'re looking at a wheel package online and aren\'t sure if it\'ll rub at full turn or clear your brake calipers, walk it by us before you buy — we\'ll save you the restock fee.',
+      'Auto repair in Lockport, LA: oil changes, brakes, car AC, check engine diagnostics, batteries and tune-ups at 5609 Hwy 1. Call Elite at (985) 258-3831.',
+    sections: [
+      {
+        id: 'oil',
+        image: { src: '/images/build-3.jpg', alt: 'Front view of a Ford Bronco on a two-post lift inside the shop.' },
+        label: 'Oil changes',
+        heading: 'Oil Changes and Filters',
+        paragraphs: [
+          "Oil changes are part of the regular maintenance we do at the Lockport shop, along with air and cabin filters. Your owner's manual lists the oil type and change interval for your engine, and a lot of newer vehicles show an oil-life percentage on the dash.",
+          "If you're past due or not sure when it was last done, call (985) 258-3831 with your vehicle and we'll get it on the schedule.",
+        ],
+      },
+      {
+        id: 'brakes',
+        label: 'Brakes',
+        heading: 'Brake Repair',
+        paragraphs: [
+          'We inspect and repair brakes at the shop. Call us if you notice any of these:',
+        ],
+        bullets: [
+          'Grinding or squealing when you stop',
+          'A pedal that feels soft or spongy',
+          'The vehicle pulling to one side when you brake',
+          'A shake in the pedal or steering wheel when stopping',
+          'A brake warning light on the dash',
+        ],
+        note: "If the pedal sinks to the floor or you don't trust the brakes to stop the vehicle, don't drive it. Have it towed in.",
+      },
+      {
+        id: 'ac',
+        image: { src: '/images/truck-white-escalade-shop.jpg', alt: 'White Cadillac Escalade inside the shop under hexagon lights.' },
+        label: 'Car AC',
+        heading: 'Car AC Repair',
+        paragraphs: [
+          "If your AC is blowing warm, only cools some of the time, or makes a new noise when it kicks on, call us. It helps to tell us when it started, whether it's warm all the time or only at idle, and whether you've noticed any water or oily residue under the dash or engine.",
+        ],
+      },
+      {
+        id: 'check-engine',
+        label: 'Check engine light',
+        heading: 'Check Engine Light Diagnostics',
+        paragraphs: [
+          "A check engine light means the engine computer stored a trouble code. The code points to the system with the problem, but it doesn't always name the part that failed, so reading it is the start of a diagnosis, not the end.",
+          "A flashing light is more serious than a steady one. It usually means the engine is misfiring badly enough to damage the catalytic converter. Check your owner's manual for what your vehicle's warning means, keep your speed and load down, and get it checked right away.",
+        ],
+      },
+      {
+        id: 'more',
+        label: 'More repairs',
+        heading: 'Batteries, Electrical, Tune-Ups, Steering and Suspension',
+        paragraphs: [
+          'The rest of the everyday repair and maintenance work we handle at the shop:',
+        ],
+        bullets: [
+          'Battery service',
+          'Electrical problems',
+          'Tune-ups',
+          'Steering and suspension repair',
+          'Air and cabin filters',
+        ],
+        links: [{ label: 'Tires, rims and alignment', href: '/services/tires-rims-lockport-la' }],
+      },
+      {
+        id: 'major',
+        label: 'Engine & transmission',
+        heading: 'When the Repair Is Bigger',
+        paragraphs: [
+          'Elite also does engine rebuilds, engine swaps and transmission replacement in the same shop, so if a diagnosis turns into a major repair, you can keep it with us.',
+        ],
+        links: [
+          { label: 'Engine rebuilds and swaps', href: '/services/engine-rebuild-lockport-la' },
+          { label: 'Transmission replacement', href: '/services/transmission-replacement-lockport-la' },
+        ],
+      },
+    ],
+    reviews: [REVIEW_HOLDEN, REVIEW_ADAM, REVIEW_JACOB],
     faqs: [
-      { q: 'What size wheels and tires can I run on my F-250 with a 4" lift?', a: '22x12 forged with 37x12.50 mud terrains is the sweet spot for a 4" lifted F-250. You\'ll need to trim a small fender liner section for full lock-to-lock turn but no major bodywork. We\'ll fit-check before mounting.' },
-      { q: 'I bought wheels online. Will you mount and balance them?', a: 'Yes. We charge a separate labor rate when you bring your own wheels (since we can\'t back the parts), but we\'ll mount, Road Force balance, install TPMS, and torque to spec. Just bring the receipt for any issue claims with the wheel manufacturer.' },
-      { q: 'My truck shakes at 65–70 mph after I put on bigger wheels. Can you fix it?', a: 'Yes — that\'s a balance or out-of-round issue, usually fixable with Road Force balancing. If the wheel itself is bent (potholes do this), we\'ll know within five minutes on the machine and can quote you on the fix.' },
-      { q: 'What\'s the difference between forged and cast wheels?', a: 'Forged wheels (American Force, BMF, some Method) are stronger and lighter — better for heavy lifted trucks, towing rigs, and weekend off-roaders. Cast wheels (Fuel, KMC, most Moto Metal) are more budget-friendly and still rated for daily driving, but heavier and slightly weaker in extreme impact.' },
-      { q: 'Do you carry TPMS sensors in stock or do I need to order them?', a: 'We stock universal TPMS sensors for most makes and program them on the spot. For specific OEM-protocol sensors (some Toyota and newer Ford), we order them in — usually 24–48 hour turnaround.' },
+      SHOP_FAQ_WHERE('auto repair'),
+      SHOP_FAQ_HOURS,
+      { q: 'Is the shop convenient from Raceland, Mathews or Larose?', a: 'The shop is on LA-1 in Lockport, between Raceland and Mathews to the north and Larose, Cut Off and Galliano to the south, so everyday repairs stay close to home.' },
+      { q: 'Do you work on everyday vehicles, or just lifted trucks?', a: 'Everyday vehicles too. Lifted trucks are what people notice in our bays, but we do repair and maintenance on the vehicles people drive to work every day.' },
+      { q: 'Do you do oil changes, brakes and AC?', a: 'Yes. Oil changes and filters, brake repair and car AC repair are all part of the everyday work we do at the Lockport shop.' },
+      { q: 'Can you find out why my check engine light is on?', a: 'Yes, check engine light diagnostics is one of our services. Call (985) 258-3831 and tell us whether the light is steady or flashing and what the vehicle is doing.' },
+      { q: 'Do you do engine and transmission work too?', a: 'Yes. Elite does engine rebuilds and swaps, and full transmission replacement. We do not do internal transmission rebuilds.' },
     ],
   },
+
+  // ── ENGINE REBUILDS & SWAPS (Lockport) ───────────────────────
   {
-    slug: 'custom-wheels-tires-houma-la',
-    serviceKey: 'wheels',
-    serviceName: 'Custom Wheels & Tires',
-    serviceShort: 'Wheels & Tires',
-    city: 'Houma',
-    parish: 'Terrebonne Parish',
-    cityIntro:
-      'Looking for the right custom wheels and tires in Houma without paying online wheel shops to ship blind? Elite Custom Automotive in Lockport stocks and installs the wheels and tires Houma truck owners actually want. We handle the fitment math, the mounting, the balancing, and the TPMS so your setup looks right and rides right.',
-    metaTitle: 'Custom Wheels & Tires in Houma, LA | Elite Custom Automotive',
-    metaDescription:
-      'Custom wheels and tires for Houma drivers. Forged wheels, mud-terrain tires, fitment for lifted trucks. Short drive to our Lockport shop. Call (985) 258-3831.',
-    localContext:
-      'Houma\'s the lifted-truck capital of South Louisiana — and Elite Custom Automotive in Lockport is 23 minutes up LA-24 from Bayou Cane, Houma East, and Schriever. Houma customers fill our calendar with serious wheel and tire packages: 22x12 and 24x14 forged wheels (American Force, Fuel, BMF), 37" and even 40" mud terrains (Toyo Open Country, Nitto Mud Grappler, BFG KM3) on lifted F-250 Super Duty, Ram 2500, and GMC Sierra HD trucks. We also see Houma\'s daily-driver crowd — service techs, fleet supervisors, and oilfield staff who want a clean leveling kit and a 33"–35" tire setup that handles work and weekend without compromising fuel economy. The trip is worth it because we don\'t subcontract the mounting or balancing — every wheel comes off and goes on with touchless equipment that doesn\'t scratch the finish, gets Road Force balanced where needed, and is torqued to manufacturer spec. TPMS sensors programmed before you leave. We work with Houma fleet accounts on bulk wheel/tire packages — oilfield service companies replacing a fleet\'s worth of work-truck tires at once. If you\'re tired of Houma chain-shop scratches on a $1,500 wheel set, or you can\'t get a straight answer on whether your truck will clear a specific wheel and tire combo, drop it by. (985) 258-3831.',
-    faqs: [
-      { q: 'I want to run 24x14 wheels on my F-250. Will they actually fit?', a: 'With a 4–6" lift and the right offset, yes — but it depends on backspacing and tire choice. Tell us your truck year and current lift specs and we\'ll spec the exact wheel offset and tire size that clears without rubbing.' },
-      { q: 'Where do you stock or order from? I\'m in Bayou Cane and want fast turnaround.', a: 'We have direct dealer accounts with Fuel, American Force, Method, KMC, Moto Metal, and Toyo. For most popular sizes, parts hit our shop within 3–5 business days. We\'ll let you know the exact ETA when you book.' },
-      { q: 'My company needs new tires for 8 fleet trucks. Do you do bulk pricing?', a: 'Yes — bulk fleet wheel and tire packages get fleet pricing. Call us or email a fleet PO and we\'ll quote per-vehicle pricing with a multi-vehicle discount.' },
-      { q: 'What\'s the lightest forged wheel for a heavy 3500 dually?', a: 'American Force makes some of the lightest forged duallies on the market, and BMF has competitive options. Forged matters on duallies because the weight savings adds up across six wheels — your fuel economy and braking both improve.' },
-      { q: 'Can you swap to TPMS-programmed wheels if I\'m changing wheel brands?', a: 'Yes. We pull the old TPMS sensors, transfer or replace as needed, and reprogram to your truck\'s protocol. Most fleet wheel swaps are a one-day turnaround.' },
-    ],
-  },
-  {
-    slug: 'custom-wheels-tires-thibodaux-la',
-    serviceKey: 'wheels',
-    serviceName: 'Custom Wheels & Tires',
-    serviceShort: 'Wheels & Tires',
-    city: 'Thibodaux',
+    slug: 'engine-rebuild-lockport-la',
+    serviceKey: 'engine',
+    serviceName: 'Engine Rebuilds & Swaps',
+    serviceShort: 'Engine Rebuilds & Swaps',
+    city: 'Lockport',
     parish: 'Lafourche Parish',
     cityIntro:
-      'Thibodaux drivers shopping for custom wheels and tires get a better deal — and better fitment advice — at Elite Custom Automotive in Lockport. We\'ve put wheels on hundreds of Thibodaux trucks, daily drivers, and weekend builds. Forged or cast, mud terrain or street, we\'ll dial in the right setup and mount it on touchless machines that don\'t scratch your wheels.',
-    metaTitle: 'Custom Wheels & Tires in Thibodaux, LA | Elite Custom Automotive',
+      "When an engine is worn out, or you want more than it came with, Elite Custom Automotive does full engine rebuilds and engine swaps at our shop on Hwy 1 in Lockport. If it's the transmission that's failing, see our transmission replacement page.",
+    metaTitle: 'Engine Rebuilds & Swaps in Lockport, LA | Elite',
     metaDescription:
-      'Custom wheels and tires for Thibodaux drivers. Forged wheels, fitment for lifted trucks, Road Force balancing. Quick drive to our Lockport shop. Call (985) 258-3831.',
-    localContext:
-      'Thibodaux\'s wheel and tire scene is more varied than Houma\'s — a mix of college-town daily drivers from the Nicholls State area, family trucks from Acadia Plantation and Lafourche Crossing, and a steady big-truck crowd from the LA-308 neighborhoods. Elite Custom Automotive in Lockport is 16 miles, 20 minutes down LA-1, and we see Thibodaux customers wanting the full range: subtle 20" street setups for daily commuters, mid-tier 22x10 setups for lifted half-tons, and aggressive 22x12+ packages on Cummins and Power Stroke heavy duties. Common Thibodaux requests: replacement wheel sets after a curb damage incident downtown, clean wheel/tire upgrades for Nicholls grads buying their first new truck, and family vehicle wheel/tire packages for trucks that haul kids to St. Joseph Co-Cathedral on Sundays. Brand-wise, we run Fuel, KMC, American Force forged for the heavy-truck crowd, Method, Moto Metal — and we work with rubber from Toyo, Nitto, BFG, Cooper across all-terrain, mud-terrain, and street performance. Road Force balancing on heavier setups (a must for any 35"+ mud terrain), touchless mounting, TPMS programming included, and torque-to-spec. If you\'re looking at wheel options and aren\'t sure what\'ll match your truck\'s lift height, color, and the look you want, call us — we\'ll walk through specs over the phone before you spend a dollar. (985) 258-3831.',
+      'Engine rebuilds and engine swaps at Elite Custom Automotive, 5609 Hwy 1 in Lockport, LA. Call (985) 258-3831 to talk through your engine and what it needs.',
+    sections: [
+      {
+        id: 'rebuild-or-swap',
+        image: { src: '/images/engine-corvette-z06.jpg', alt: 'Black Corvette on a lift with its hood up and a red brake caliper visible.' },
+        label: 'Rebuild or swap',
+        heading: 'Rebuild or Swap?',
+        paragraphs: [
+          'A rebuild takes your engine apart and replaces the worn internal parts so the same engine goes back in. A swap replaces it with a different engine, either the same type or something else, like a newer V8 in an older truck.',
+          'Which one makes sense depends on what failed, what parts are available, what the vehicle is worth to you, and what you want it to do afterward. That is the conversation to have with the shop before any money is spent.',
+        ],
+      },
+      {
+        id: 'signs',
+        label: 'Warning signs',
+        heading: 'Signs an Engine Needs Serious Work',
+        paragraphs: [
+          'Some of these have smaller causes than a worn-out engine, which is why it pays to have the engine diagnosed before deciding on a rebuild.',
+        ],
+        bullets: [
+          'Knocking from low in the engine',
+          'Low oil pressure warnings',
+          'Heavy blue or white smoke from the exhaust',
+          'Oil in the coolant, or coolant in the oil',
+          'Burning through oil between changes',
+        ],
+      },
+      {
+        id: 'bring',
+        label: 'What to bring',
+        heading: 'What to Tell Us About Your Engine',
+        paragraphs: [
+          'Pricing and timing depend on the engine and what it needs, so the more you can tell us up front, the better the first conversation goes.',
+        ],
+        bullets: [
+          'Year, make, model and engine size',
+          'Mileage',
+          'What it is doing and when it started',
+          'Any work or diagnosis already done',
+          'For a swap: what you want the vehicle to do afterward',
+        ],
+      },
+      {
+        id: 'transmission',
+        label: 'Transmission',
+        heading: 'Transmission Problem Instead?',
+        paragraphs: [
+          'Elite replaces failed transmissions with complete units. We do not do internal transmission rebuilds.',
+        ],
+        links: [{ label: 'Transmission replacement in Lockport', href: '/services/transmission-replacement-lockport-la' }],
+      },
+    ],
     faqs: [
-      { q: 'I just moved to Acadia Plantation and want a clean wheel upgrade for my Tundra. What\'s the move?', a: 'For a daily Tundra, 20x9 or 20x10 wheels in a matte black or bronze finish with Toyo Open Country A/T 33s gives you the upgraded look without harshness on the ride. We\'ve done plenty of these — call us with your trim and current wheel specs and we\'ll spec the exact fitment.' },
-      { q: 'How much does a full wheel and tire package run?', a: 'For half-ton trucks: $2,800–$4,500 for a quality wheel/tire combo with install and TPMS. For heavy duties with forged wheels and 35–37" mud terrains: $4,500–$7,500. We give itemized quotes — wheels, tires, labor, mounting, balancing — so you see exactly where every dollar goes.' },
-      { q: 'My truck has TPMS but I don\'t want it to keep nagging me. Can you disable it?', a: 'We don\'t disable TPMS — it\'s a federal safety requirement on 2008+ trucks. But we can install programmable universal TPMS sensors that work cleanly with your truck\'s protocol so you don\'t get nagging dash warnings.' },
-      { q: 'Do you fit-check before mounting?', a: 'Always. We fit-check every wheel and tire combo against the truck (turning to full lock, checking fender clearance, checking suspension travel) before final mounting. If something rubs, we tell you on the lift before any tire gets mounted to a wheel.' },
-      { q: 'I have a 2020 Silverado 1500 with a 2" leveling kit. What\'s the max tire I can run?', a: '33x12.50 on a 20x9 wheel is the comfortable max — anything bigger and you\'ll be looking at minor fender trim. Tell us your trim level and wheel choice and we\'ll spec the exact fitment.' },
+      SHOP_FAQ_WHERE('engine'),
+      SHOP_FAQ_HOURS,
+      { q: 'Do you do engine swaps as well as rebuilds?', a: 'Yes. Elite does both full engine rebuilds and engine swaps.' },
+      { q: 'Should I rebuild my engine or swap it?', a: 'It depends on what failed, what parts are available and what you want the vehicle to do. Call (985) 258-3831 and we will talk it through with you.' },
+      { q: 'How much does an engine rebuild cost, and how long does it take?', a: 'It depends on the engine and what it needs, so we give price and timing for your specific vehicle. Call (985) 258-3831 with the details listed above.' },
+      { q: 'Do you also replace transmissions?', a: 'Yes, we install complete replacement transmissions. We do not do internal transmission rebuilds.' },
+    ],
+  },
+
+  // ── TRANSMISSION REPLACEMENT (Lockport) ──────────────────────
+  {
+    slug: 'transmission-replacement-lockport-la',
+    serviceKey: 'transmission',
+    serviceName: 'Transmission Replacement',
+    serviceShort: 'Transmission Replacement',
+    city: 'Lockport',
+    parish: 'Lafourche Parish',
+    cityIntro:
+      "When a transmission is finished, Elite Custom Automotive replaces it with a complete unit at our shop on Hwy 1 in Lockport. We don't do internal transmission rebuilds, so if you're looking for transmission repair, here's what we do and how to know if it fits your situation.",
+    metaTitle: 'Transmission Replacement in Lockport, LA | Elite',
+    metaDescription:
+      'Transmission replacement in Lockport, LA. Elite installs complete replacement units at 5609 Hwy 1; we do not do internal rebuilds. Call (985) 258-3831.',
+    sections: [
+      {
+        id: 'what-we-do',
+        label: 'What we do',
+        heading: 'Complete Replacement, Not Internal Rebuilds',
+        paragraphs: [
+          "Some shops take a failed transmission apart and rebuild it on the bench. We don't. Our transmission work is replacement: the failed unit comes out and a complete replacement unit goes in.",
+        ],
+      },
+      {
+        id: 'signs',
+        label: 'Warning signs',
+        heading: 'Signs of Transmission Trouble',
+        paragraphs: [
+          'Not every shifting problem means the transmission is done. Sensors, wiring and fluid problems can cause some of the same symptoms, so it\'s worth having it diagnosed before deciding on a replacement.',
+        ],
+        bullets: [
+          'Engine revs climb but the vehicle doesn\'t speed up (slipping)',
+          'Late, hard or rough shifts',
+          'Shuddering at steady speed',
+          'Red fluid leaking under the vehicle',
+          'A burning smell, or fluid that looks dark',
+          'A warning light, or the transmission stuck in one gear',
+        ],
+      },
+      {
+        id: 'questions',
+        label: 'Questions to ask',
+        heading: 'What to Ask About a Replacement',
+        paragraphs: [
+          "Replacement units differ in what comes with them and how they're backed. These answers depend on your specific vehicle, so call (985) 258-3831 and ask:",
+        ],
+        bullets: [
+          'Which replacement units are available for my vehicle?',
+          'What comes with the unit, and what else gets replaced during the install?',
+          'What warranty comes with it, and who backs it?',
+          'What will it cost, and how soon can it be done?',
+        ],
+      },
+      {
+        id: 'engine',
+        image: { src: '/images/service-engine.jpg', alt: 'V8 engine bay with the intake and alternator visible.' },
+        label: 'Engine work',
+        heading: 'Engine Problem Instead?',
+        paragraphs: [
+          'Elite also does full engine rebuilds and engine swaps.',
+        ],
+        links: [{ label: 'Engine rebuilds and swaps in Lockport', href: '/services/engine-rebuild-lockport-la' }],
+      },
+    ],
+    reviews: [REVIEW_BRUTUS],
+    faqs: [
+      { q: 'Where can I get a transmission replaced in Lockport?', a: 'At Elite Custom Automotive, 5609 Hwy 1 (LA-1) in Lockport. Call (985) 258-3831 to talk about your vehicle.' },
+      SHOP_FAQ_HOURS,
+      { q: 'Do you rebuild transmissions?', a: 'No. We do not do internal transmission rebuilds. We replace the failed transmission with a complete unit.' },
+      { q: 'How much does a transmission replacement cost?', a: 'It depends on the vehicle and the replacement unit, so we quote it for your specific vehicle. Call (985) 258-3831.' },
+      { q: 'What warranty comes with a replacement transmission?', a: 'Warranty terms depend on the replacement unit. Ask us when we quote your vehicle and we will go over them.' },
     ],
   },
 ]

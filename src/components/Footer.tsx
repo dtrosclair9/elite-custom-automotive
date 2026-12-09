@@ -7,16 +7,12 @@ const liftKitLinks = [
   { href: '/services/lift-kits-suspension-thibodaux-la', label: 'Thibodaux' },
 ]
 
-const engineLinks = [
-  { href: '/services/engine-rebuild-transmission-service-lockport-la', label: 'Lockport' },
-  { href: '/services/engine-rebuild-transmission-service-houma-la', label: 'Houma' },
-  { href: '/services/engine-rebuild-transmission-service-thibodaux-la', label: 'Thibodaux' },
-]
-
-const wheelsLinks = [
-  { href: '/services/custom-wheels-tires-lockport-la', label: 'Lockport' },
-  { href: '/services/custom-wheels-tires-houma-la', label: 'Houma' },
-  { href: '/services/custom-wheels-tires-thibodaux-la', label: 'Thibodaux' },
+// Lockport shop services (one page each)
+const shopLinks = [
+  { href: '/services/tires-rims-lockport-la', label: 'Tires & Rims' },
+  { href: '/services/auto-repair-lockport-la', label: 'Auto Repair' },
+  { href: '/services/engine-rebuild-lockport-la', label: 'Engine Rebuilds & Swaps' },
+  { href: '/services/transmission-replacement-lockport-la', label: 'Transmission Replacement' },
 ]
 
 export default function Footer() {
@@ -77,33 +73,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Engine & Trans */}
+          {/* Lockport shop services */}
           <div>
-            <h3 className="text-accent-text font-display uppercase tracking-widest text-xs mb-4">Engine & Trans</h3>
+            <h3 className="text-accent-text font-display uppercase tracking-widest text-xs mb-4">Shop Services</h3>
             <ul className="space-y-2">
-              {engineLinks.map((link) => (
+              {shopLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-chrome-dark hover:text-accent-text text-sm transition-colors">
-                    {link.label}, LA
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Wheels & Tires + Contact */}
+          {/* Contact */}
           <div>
-            <h3 className="text-accent-text font-display uppercase tracking-widest text-xs mb-4">Wheels & Tires</h3>
-            <ul className="space-y-2 mb-6">
-              {wheelsLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-chrome-dark hover:text-accent-text text-sm transition-colors">
-                    {link.label}, LA
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
             <h3 className="text-accent-text font-display uppercase tracking-widest text-xs mb-3">Contact</h3>
             <ul className="space-y-2 text-sm">
               <li>

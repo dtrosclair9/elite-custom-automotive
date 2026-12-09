@@ -67,11 +67,6 @@ export default async function ServiceCityPage({ params }: { params: Promise<{ sl
       { '@type': 'City', name: data.city, address: { '@type': 'PostalAddress', addressRegion: 'LA' } },
       { '@type': 'AdministrativeArea', name: data.parish },
     ],
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-      areaServed: { '@type': 'City', name: data.city },
-    },
   }
 
   const faqSchema = {
@@ -113,7 +108,7 @@ export default async function ServiceCityPage({ params }: { params: Promise<{ sl
       <section className="relative bg-primary-dark py-24 md:py-32 overflow-hidden" aria-label="Page hero">
         <Image
           src={service.heroImage}
-          alt={`${service.fullName} for ${data.city}, ${data.parish} drivers at Elite Custom Automotive in Lockport, LA`}
+          alt={service.heroAlt ?? `${service.fullName} for ${data.city}, ${data.parish} drivers at Elite Custom Automotive in Lockport, LA`}
           fill
           className="object-cover opacity-30"
           priority
@@ -140,16 +135,27 @@ export default async function ServiceCityPage({ params }: { params: Promise<{ sl
               Call (985) 258-3831
             </a>
           </div>
+          {data.sections && (
+            <nav aria-label="On this page" className="mt-10 flex flex-wrap gap-2 text-sm">
+              {data.sections.map((sec) => (
+                <a key={sec.id} href={`#${sec.id}`} className="inline-flex min-h-11 items-center border border-chrome-dark/40 bg-primary-dark/80 px-3 py-2 text-chrome hover:border-accent-text hover:text-accent-text transition-colors">
+                  {sec.label}
+                </a>
+              ))}
+            </nav>
+          )}
         </div>
       </section>
 
+      {!data.sections && (
+        <>
       {/* ── WHY CHOOSE US ───────────────────────────────────────── */}
       <section className="section-padding bg-primary" aria-labelledby="why-heading">
         <div className="container-wide">
           <div className="text-center mb-14 max-w-3xl mx-auto">
             <p className="section-label">Why Elite</p>
             <h2 id="why-heading" className="text-4xl md:text-5xl text-chrome mt-3">
-              Why {data.city} Truck Owners <span className="text-accent-text">Choose Elite</span>
+              Why {data.city} {service.audience ?? 'Truck Owners'} <span className="text-accent-text">Choose Elite</span>
             </h2>
           </div>
 
@@ -185,7 +191,157 @@ export default async function ServiceCityPage({ params }: { params: Promise<{ sl
           </div>
         </div>
       </section>
+        </>
+      )}
 
+      {/* ── SHOP-SERVICE SECTIONS (tires, auto repair, engine, transmission) ── */}
+      {data.sections?.map((sec, i) => {
+        const heading = (
+          <>
+            <p className="section-label flex items-center gap-3">
+              <span aria-hidden="true" className="tracking-normal border-r border-accent-text/40 pr-3">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              {sec.label}
+            </p>
+            <h2 id={`${sec.id}-heading`} className="text-3xl lg:text-4xl text-chrome-light mt-4 leading-tight">
+              {sec.heading}
+            </h2>
+          </>
+        )
+        const paragraphs = (
+          <div className="space-y-5">
+            {sec.paragraphs.map((para) => (
+              <p key={para} className="text-chrome text-base lg:text-lg leading-relaxed">
+                {para}
+              </p>
+            ))}
+          </div>
+        )
+        const links = sec.links && (
+          <div className="mt-7 flex flex-col items-start gap-3">
+            {sec.links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="inline-flex min-h-11 items-center justify-between gap-5 border-b border-accent-text/50 py-3 text-accent-text hover:text-chrome-light hover:border-chrome-light font-display uppercase tracking-wider text-sm transition-colors"
+              >
+                {l.label}
+                <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+            ))}
+          </div>
+        )
+        const bullets = sec.bullets && (
+          <>
+          <ul className="divide-y divide-chrome-dark/25 border-y border-chrome-dark/25">
+            {sec.bullets.map((b) => (
+              <li key={b} className="flex items-start gap-4 py-4 lg:py-5">
+                <svg className="w-5 h-5 text-accent-text shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="text-chrome text-base leading-relaxed">{b}</span>
+              </li>
+            ))}
+          </ul>
+          {sec.note && (
+            <p role="note" className="mt-5 border-l-2 border-accent pl-4 text-chrome-light text-base leading-relaxed font-medium">
+              {sec.note}
+            </p>
+          )}
+          </>
+        )
+
+        return (
+          <section
+            key={sec.id}
+            id={sec.id}
+            tabIndex={-1}
+            className={`py-14 lg:py-20 scroll-mt-28 border-t border-primary-light ${i % 2 === 0 ? 'bg-primary' : 'bg-primary-dark'}`}
+            aria-labelledby={`${sec.id}-heading`}
+          >
+            <div className="container-wide">
+              {sec.image ? (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+                  <div className={`min-w-0 lg:col-span-7 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+                    {heading}
+                    <div className="mt-6">{paragraphs}</div>
+                    {sec.bullets && <div className="mt-7">{bullets}</div>}
+                    {links}
+                  </div>
+                  <figure className={`min-w-0 w-full max-w-lg mx-auto lg:max-w-none lg:col-span-5 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+                    <div className="relative aspect-square overflow-hidden bg-primary-light border border-chrome-dark/25">
+                      <Image
+                        src={sec.image.src}
+                        alt={sec.image.alt}
+                        fill
+                        sizes="(min-width: 1280px) 470px, (min-width: 1024px) 38vw, (min-width: 640px) 512px, calc(100vw - 32px)"
+                        loading="lazy"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-3 border-l-2 border-accent pl-3 text-chrome-dark text-sm leading-relaxed">
+                      {sec.image.alt}
+                    </figcaption>
+                  </figure>
+                </div>
+              ) : sec.bullets ? (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+                  <div className="min-w-0 lg:col-span-5">
+                    {heading}
+                    <div className="mt-6">{paragraphs}</div>
+                    {links}
+                  </div>
+                  <div className="min-w-0 lg:col-span-7">{bullets}</div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16">
+                  <div className="min-w-0 lg:col-span-4">{heading}</div>
+                  <div className="min-w-0 lg:col-span-8 lg:border-l lg:border-chrome-dark/25 lg:pl-10">
+                    {paragraphs}
+                    {links}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )
+      })}
+
+      {/* ── REAL GOOGLE REVIEWS (only on pages that list them) ──── */}
+      {data.reviews && data.reviews.length > 0 && (
+        <section className="section-padding bg-primary" aria-labelledby="reviews-heading">
+          <div className="container-wide">
+            <div className="text-center mb-12 max-w-3xl mx-auto">
+              <p className="section-label">From Google Reviews</p>
+              <h2 id="reviews-heading" className="text-3xl md:text-4xl text-chrome mt-3">
+                What Customers Say About <span className="text-accent-text">the Work</span>
+              </h2>
+              <p className="mt-4 text-chrome-dark leading-relaxed">
+                Word for word from customers who brought their vehicles to the Lockport shop.
+              </p>
+            </div>
+            <div
+              className={`grid grid-cols-1 gap-6 ${
+                data.reviews.length === 1 ? 'max-w-2xl mx-auto' : data.reviews.length === 2 ? 'lg:grid-cols-2 max-w-5xl mx-auto' : 'lg:grid-cols-3'
+              }`}
+            >
+              {data.reviews.map((r) => (
+                <figure key={r.name} className="bg-primary-light border border-primary-light rounded-sm p-7 flex flex-col">
+                  <p className="text-accent-text text-xs font-semibold uppercase tracking-widest mb-4">{r.service}</p>
+                  <blockquote className="text-chrome text-sm leading-relaxed flex-1">&ldquo;{r.body}&rdquo;</blockquote>
+                  <figcaption className="mt-5 text-chrome-dark text-xs font-display uppercase tracking-wider">{r.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {!data.sections && (
+      <>
       {/* ── WHAT'S INCLUDED ─────────────────────────────────────── */}
       <section className="section-padding bg-primary-dark" aria-labelledby="included-heading">
         <div className="container-wide">
@@ -219,6 +375,8 @@ export default async function ServiceCityPage({ params }: { params: Promise<{ sl
           </div>
         </div>
       </section>
+      </>
+      )}
 
       {/* ── SERVICE AREA CALLOUT ────────────────────────────────── */}
       <section className="section-padding bg-primary" aria-labelledby="area-heading">
@@ -294,10 +452,20 @@ export default async function ServiceCityPage({ params }: { params: Promise<{ sl
             <p className="mt-4 text-chrome-dark max-w-2xl mx-auto leading-relaxed">Other work we do for drivers in {data.city}, all out of our shop at 5609 Hwy 1 in Lockport.</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 gap-5 mx-auto ${
+              service.relatedServices.length > 2 ? 'lg:grid-cols-3 max-w-5xl' : 'max-w-3xl'
+            }`}
+          >
             {service.relatedServices.map((rel) => {
-              // Swap the city in the related links to match current city
-              const cityHref = rel.href.replace('-lockport-la', `-${data.city.toLowerCase()}-la`)
+              // Use this city's version of the related service when one exists. Tires and
+              // auto repair only have a Lockport page, so those links stay on Lockport.
+              const localized = rel.href.replace('-lockport-la', `-${data.city.toLowerCase()}-la`)
+              const target =
+                pageContent.find((p) => `/services/${p.slug}` === localized) ??
+                pageContent.find((p) => `/services/${p.slug}` === rel.href)
+              const cityHref = target ? `/services/${target.slug}` : rel.href
+              const linkCity = target?.city ?? 'Lockport'
               return (
                 <Link
                   key={rel.label}
@@ -305,7 +473,7 @@ export default async function ServiceCityPage({ params }: { params: Promise<{ sl
                   className="group bg-primary border border-primary-light hover:border-accent rounded-sm p-6 flex items-center justify-between transition-colors"
                 >
                   <span className="text-chrome font-display uppercase tracking-wider text-sm">
-                    {rel.label} <span className="text-chrome-dark">in {data.city}</span>
+                    {rel.label} <span className="text-chrome-dark">in {linkCity}</span>
                   </span>
                   <svg className="w-5 h-5 text-accent-text group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
