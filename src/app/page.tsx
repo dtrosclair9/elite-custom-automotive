@@ -195,11 +195,11 @@ export default function HomePage() {
       </div>
 
       {/* ── SERVICES ────────────────────────────────────────────── */}
-      <section className="section-padding bg-primary" aria-labelledby="services-heading">
+      <section className="section-standard bg-primary" aria-labelledby="services-heading">
         <div className="container-wide">
-          <div className="text-center mb-16 max-w-3xl mx-auto">
+          <div className="mb-8 md:mb-10 max-w-3xl">
             <p className="section-label">Shop Services</p>
-            <h2 id="services-heading" className="text-4xl md:text-5xl text-chrome mt-3 mb-5">
+            <h2 id="services-heading" className="text-section md:text-section-lg text-chrome mt-3 mb-5">
               What We Do in Lockport
             </h2>
             <p className="text-chrome-dark text-lg leading-relaxed">
@@ -208,31 +208,45 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredServices.map((service) => (
+          <div className="grid grid-cols-1 gap-0">
+            {featuredServices.map((service, index) => (
               <Link
                 key={service.title}
                 href={service.href}
-                className="group bg-primary-light border border-primary-light hover:border-accent rounded-sm p-8 transition-all duration-200 block"
+                className={`group border-t border-chrome-dark/40 hover:border-accent-text py-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${index === 0 ? 'pb-10' : ''}`}
               >
-                <div className="text-accent-text mb-5 group-hover:scale-110 transition-transform duration-200">
+                {index === 0 && (
+                  <div className="relative aspect-photo overflow-hidden">
+                    <Image
+                      src="/images/truck-grey-f250-shop.jpg"
+                      alt="Grey Ford F-250 with large off-road tires inside the shop beneath hexagon ceiling lights"
+                      fill
+                      loading="lazy"
+                      sizes="(min-width: 1280px) 592px, (min-width: 1024px) calc((100vw - 96px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div className={index === 0 ? '' : 'lg:col-span-2 lg:grid lg:grid-cols-2 lg:gap-x-8'}>
+                <div className="text-accent-text mb-4 lg:col-start-1">
                   {service.icon}
                 </div>
-                <h3 className="text-chrome text-2xl mb-1">{service.title}</h3>
-                <p className="text-accent-text text-xs font-semibold uppercase tracking-widest mb-4">{service.tagline}</p>
-                <p className="text-chrome-dark text-sm leading-relaxed mb-6">{service.description}</p>
+                <h3 className="text-chrome text-2xl mb-1 lg:col-start-1">{service.title}</h3>
+                <p className="text-accent-text text-sm font-medium uppercase mb-4 lg:col-start-1">{service.tagline}</p>
+                <p className="text-chrome-dark text-base leading-relaxed mb-6 lg:col-start-2 lg:row-start-1 lg:row-span-3">{service.description}</p>
                 <span className="text-accent-text font-display uppercase tracking-wider text-sm group-hover:text-chrome-light transition-colors inline-flex items-center gap-2">
                   Learn More
                   <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </span>
+                </div>
               </Link>
             ))}
           </div>
 
           {/* Engine and transmission pages (Lockport) */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1">
             {[
               {
                 title: 'Engine Rebuilds & Swaps',
@@ -248,11 +262,11 @@ export default function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group bg-primary-light/60 border border-primary-light hover:border-accent rounded-sm px-8 py-6 flex items-center justify-between gap-6 transition-colors"
+                className="group border-t border-chrome-dark/40 hover:border-accent-text py-6 flex items-center justify-between gap-8 transition-colors"
               >
                 <span>
                   <span className="block text-chrome font-display uppercase tracking-wider text-xl">{item.title}</span>
-                  <span className="mt-1 block text-chrome-dark text-sm leading-relaxed">{item.body}</span>
+                  <span className="mt-1 block text-chrome-dark text-base leading-relaxed">{item.body}</span>
                 </span>
                 <svg className="w-5 h-5 shrink-0 text-accent-text group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -261,8 +275,8 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="text-center mt-14">
-            <Link href="/services" className="btn-chrome">
+          <div className="text-center mt-8 md:mt-10">
+            <Link href="/services" className="btn-outline">
               View All Services
             </Link>
           </div>
@@ -270,32 +284,31 @@ export default function HomePage() {
       </section>
 
       {/* ── FEATURED BUILDS ─────────────────────────────────────── */}
-      <section className="section-padding bg-primary-dark" aria-labelledby="builds-heading">
+      <section className="section-standard bg-primary-dark" aria-labelledby="builds-heading">
         <div className="container-wide">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8 md:mb-10">
             <p className="section-label">Recent Builds</p>
-            <h2 id="builds-heading" className="text-4xl md:text-5xl text-chrome mt-3">
+            <h2 id="builds-heading" className="text-section md:text-section-lg text-chrome mt-3">
               From Our Shop
             </h2>
             <p className="mt-4 text-chrome-dark max-w-2xl mx-auto leading-relaxed">Lift kits, wheel and tire packages and builds that rolled out of our Lockport bays.</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {galleryPreviews.map((photo) => (
               <div key={photo.src} className="relative aspect-square overflow-hidden rounded-sm group border border-primary-light hover:border-accent transition-colors">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover"
+                  sizes="(min-width: 1280px) 295px, (min-width: 1024px) calc((100vw - 100px) / 4), (min-width: 640px) calc((100vw - 60px) / 2), calc((100vw - 44px) / 2)"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
             ))}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="text-center mt-8 md:mt-10">
             <Link href="/gallery" className="btn-outline">
               View Full Gallery
             </Link>
@@ -304,9 +317,9 @@ export default function HomePage() {
       </section>
 
       {/* ── ABOUT SNIPPET ───────────────────────────────────────── */}
-      <section className="section-padding bg-primary" aria-labelledby="about-snippet-heading">
+      <section className="section-standard bg-primary" aria-labelledby="about-snippet-heading">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <div className="relative h-80 lg:h-[500px] rounded-sm overflow-hidden border border-primary-light">
               <Image
                 src="/images/shop-interior.jpg"
@@ -324,7 +337,7 @@ export default function HomePage() {
 
             <div>
               <p className="section-label">About Elite</p>
-              <h2 id="about-snippet-heading" className="text-4xl md:text-5xl text-chrome mt-3 mb-6">
+              <h2 id="about-snippet-heading" className="text-section md:text-section-lg text-chrome mt-3 mb-6">
                 Built by Locals,<br />
                 <span className="text-accent-text">Trusted by Truck Owners</span>
               </h2>
@@ -348,18 +361,18 @@ export default function HomePage() {
       </section>
 
       {/* ── REVIEWS ─────────────────────────────────────────────── */}
-      <section className="section-padding bg-primary-dark" aria-labelledby="reviews-heading">
+      <section className="section-standard bg-primary-dark" aria-labelledby="reviews-heading">
         <div className="container-wide">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8 md:mb-10">
             <p className="section-label">5.0 ★ on Google</p>
-            <h2 id="reviews-heading" className="text-4xl md:text-5xl text-chrome mt-3">
+            <h2 id="reviews-heading" className="text-section md:text-section-lg text-chrome mt-3">
               What Our Customers Say
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {reviews.map((r) => (
-              <article key={r.name} className="bg-primary border border-primary-light rounded-sm p-7">
+              <article key={r.name} className="border-t border-chrome-dark/40 py-6">
                 <div className="flex items-center gap-1 mb-4" role="img" aria-label={`${r.rating} star rating`}>
                   {Array.from({ length: r.rating }).map((_, i) => (
                     <svg key={i} className="w-5 h-5 text-accent-text" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
@@ -367,9 +380,9 @@ export default function HomePage() {
                     </svg>
                   ))}
                 </div>
-                <p className="text-chrome leading-relaxed mb-5 font-light italic">&ldquo;{r.body}&rdquo;</p>
-                <div className="border-t border-primary-light pt-4">
-                  <p className="text-chrome font-display uppercase tracking-wider text-sm">{r.name}</p>
+                <p className="text-chrome leading-relaxed mb-5 font-normal not-italic font-sans">&ldquo;{r.body}&rdquo;</p>
+                <div className="border-l-2 border-accent pl-4 mt-6">
+                  <p className="text-chrome font-sans font-semibold uppercase text-base">{r.name}</p>
                   <p className="text-chrome-dark text-xs mt-1">{r.service}</p>
                 </div>
               </article>
@@ -379,45 +392,44 @@ export default function HomePage() {
       </section>
 
       {/* ── SERVICE AREA ────────────────────────────────────────── */}
-      <section className="section-padding bg-primary" aria-labelledby="service-area-heading">
-        <div className="container-wide text-center">
+      <section className="section-compact bg-primary" aria-labelledby="service-area-heading">
+        <div className="container-wide area-layout">
           <p className="section-label">Service Area</p>
-          <h2 id="service-area-heading" className="text-4xl md:text-5xl text-chrome mt-3 mb-6">
+          <h2 id="service-area-heading" className="text-section md:text-section-lg text-chrome mt-3 mb-6">
             Serving All of Bayou Country
           </h2>
-          <p className="text-chrome-dark max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-chrome-dark max-w-2xl mb-8 lg:mb-0 leading-relaxed">
             Based in Lockport at 5609 Hwy 1, Elite Custom Automotive serves truck owners and drivers across
             Lafourche and Terrebonne Parish.
           </p>
-          <div className="flex flex-wrap gap-3 justify-center text-sm font-display uppercase tracking-wider">
+          <ul className="city-list">
             {['Lockport', 'Houma', 'Thibodaux', 'Raceland', 'Larose', 'Galliano', 'Cut Off', 'Mathews', 'Bourg'].map((city) => (
-              <span key={city} className="bg-primary-light border border-primary-light text-chrome px-4 py-2 rounded-sm">
+              <li key={city}>
                 {city}, LA
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* ── CTA BANNER ──────────────────────────────────────────── */}
-      <section className="relative bg-primary-dark section-padding overflow-hidden" aria-labelledby="cta-heading">
-        <div className="absolute inset-0 bg-gradient-to-r from-accent-dark/30 to-transparent" />
-        <div className="relative container-wide text-center">
-          <h2 id="cta-heading" className="text-4xl md:text-5xl text-chrome mb-5">
+      <section className="closing-cta text-center" aria-labelledby="cta-heading">
+        <div className="container-wide closing-layout">
+          <h2 id="cta-heading" className="text-section md:text-section-lg text-chrome mb-5">
             Ready to <span className="text-accent-text">Build Something?</span>
           </h2>
           <p className="text-chrome-dark text-lg max-w-xl mx-auto mb-10">
             Whether it&apos;s a 2&quot; leveling kit or a full ground-up custom build, the Elite team has you covered.
             Get in touch for a free, no-pressure quote.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className="cta-actions justify-center">
             <Link href="/contact" className="btn-accent text-base">
               Request a Free Quote
             </Link>
-            <ScheduleButton />
             <a href="tel:+19852583831" className="btn-outline text-base">
               Call (985) 258-3831
             </a>
+            <ScheduleButton />
           </div>
         </div>
       </section>

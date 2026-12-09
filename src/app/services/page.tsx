@@ -71,13 +71,13 @@ export default function ServicesPage() {
       />
 
       {/* ── HERO ────────────────────────────────────────────────── */}
-      <section className="bg-primary-dark py-24 md:py-28 text-chrome" aria-label="Services hero">
-        <div className="container-wide text-center">
+      <section className="bg-primary-dark py-12 md:py-16 text-chrome" aria-label="Services hero">
+        <div className="container-wide text-left">
           <p className="section-label">What We Do</p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display uppercase mt-3 mb-5">
+          <h1 className="text-4xl md:text-5xl font-display uppercase mt-3 mb-5 max-w-4xl text-balance">
             Truck &amp; Auto <span className="text-accent-text">Services</span> in Lockport, LA
           </h1>
-          <p className="text-chrome-dark text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-chrome-dark text-lg max-w-2xl leading-relaxed">
             Lift kits, tires and rims, everyday auto repair, engine rebuilds and transmission replacement, all out of
             our shop at 5609 Hwy 1 in Lockport.
           </p>
@@ -88,11 +88,11 @@ export default function ServicesPage() {
       {serviceGroups.map((group, i) => (
         <section
           key={group.key}
-          className={`section-padding ${i % 2 === 0 ? 'bg-primary' : 'bg-primary-dark'}`}
+          className={`section-standard ${i % 2 === 0 ? 'bg-primary' : 'bg-primary-dark'}`}
           aria-labelledby={`group-${group.key}-heading`}
         >
           <div className="container-wide">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
               <div className={i % 2 !== 0 ? 'lg:order-2' : ''}>
                 <div className="relative h-72 md:h-96 rounded-sm overflow-hidden border border-primary-light">
                   <Image
@@ -102,19 +102,18 @@ export default function ServicesPage() {
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 to-transparent" />
                 </div>
               </div>
 
               <div className={i % 2 !== 0 ? 'lg:order-1' : ''}>
                 <p className="section-label">{group.meta.shortName}</p>
-                <h2 id={`group-${group.key}-heading`} className="text-3xl md:text-4xl text-chrome mt-3 mb-5">
+                <h2 id={`group-${group.key}-heading`} className="text-section md:text-section-lg text-chrome mt-3 mb-5">
                   {group.meta.fullName}
                 </h2>
 
                 <ul className="space-y-2 mb-7">
                   {group.meta.whatsIncluded.slice(0, 5).map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm text-chrome-dark">
+                    <li key={item} className="flex items-start gap-3 text-base text-chrome-dark">
                       <svg className="w-4 h-4 text-accent-text shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                       </svg>
@@ -150,11 +149,11 @@ export default function ServicesPage() {
       ))}
 
       {/* ── ADDITIONAL SERVICES ─────────────────────────────────── */}
-      <section className="section-padding bg-primary" aria-labelledby="additional-heading">
+      <section className="section-standard pt-0 md:pt-0 bg-primary" aria-labelledby="additional-heading">
         <div className="container-wide">
-          <div className="text-center mb-12 max-w-2xl mx-auto">
+          <div className="text-center mb-8 md:mb-10 max-w-2xl mx-auto">
             <p className="section-label">Also at the Shop</p>
-            <h2 id="additional-heading" className="text-4xl text-chrome mt-3">
+            <h2 id="additional-heading" className="text-section md:text-section-lg text-chrome mt-3">
               Additional <span className="text-accent-text">Services</span>
             </h2>
             <p className="text-chrome-dark mt-4 leading-relaxed">
@@ -166,7 +165,7 @@ export default function ServicesPage() {
             {additionalServices.map((service) => (
               <article key={service.title} className="bg-primary-light border border-primary-light rounded-sm p-7">
                 <h3 className="text-chrome text-xl mb-3">{service.title}</h3>
-                <p className="text-chrome-dark text-sm leading-relaxed">{service.description}</p>
+                <p className="text-chrome-dark text-base leading-relaxed">{service.description}</p>
               </article>
             ))}
           </div>
@@ -174,23 +173,23 @@ export default function ServicesPage() {
       </section>
 
       {/* ── CTA ─────────────────────────────────────────────────── */}
-      <section className="bg-primary-dark section-padding text-center" aria-labelledby="services-cta-heading">
-        <div className="container-wide">
-          <h2 id="services-cta-heading" className="text-4xl md:text-5xl text-chrome mb-5">
+      <section className="closing-cta text-center" aria-labelledby="services-cta-heading">
+        <div className="container-wide closing-layout">
+          <h2 id="services-cta-heading" className="text-section md:text-section-lg text-chrome mb-5">
             Not Sure What You <span className="text-accent-text">Need?</span>
           </h2>
           <p className="text-chrome-dark text-lg max-w-xl mx-auto mb-10">
             Call Colin and the Elite team. We&apos;ll walk through your truck, your goals, and your budget —
             and tell you straight what makes sense.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className="cta-actions justify-center">
             <Link href="/contact" className="btn-accent text-base">
               Get a Free Quote
             </Link>
-            <ScheduleButton />
             <a href="tel:+19852583831" className="btn-outline text-base">
               Call (985) 258-3831
             </a>
+            <ScheduleButton />
           </div>
         </div>
       </section>

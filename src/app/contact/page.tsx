@@ -48,43 +48,50 @@ export default function ContactPage() {
       />
 
       {/* ── HERO ────────────────────────────────────────────────── */}
-      <section className="bg-primary-dark py-24 md:py-28 text-chrome" aria-label="Contact hero">
-        <div className="container-wide text-center">
+      <section className="bg-primary-dark py-8 md:py-16 text-chrome" aria-label="Contact hero">
+        <div className="container-wide text-left">
           <p className="section-label">Get in Touch</p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display uppercase mt-3 mb-5">
+          <h1 className="text-4xl md:text-5xl font-display uppercase mt-3 mb-5 max-w-4xl text-balance">
             Contact <span className="text-accent-text">Elite</span> in Lockport, LA
           </h1>
-          <p className="text-chrome-dark text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-chrome-dark text-lg max-w-xl leading-relaxed">
             Ready to build something? Reach out for a free quote. Colin and the team will get back to you fast.
           </p>
         </div>
       </section>
 
       {/* ── CONTACT GRID ────────────────────────────────────────── */}
-      <section className="section-padding bg-primary" aria-labelledby="contact-form-heading">
+      <section className="section-compact bg-primary" aria-labelledby="contact-form-heading">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
-            {/* Contact Info */}
-            <div className="lg:col-span-2">
-              <h2 className="text-3xl md:text-4xl text-chrome mb-7">
-                Reach Out <span className="text-accent-text">Directly</span>
-              </h2>
-
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-sm bg-accent/15 border border-accent/40 flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5 text-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+            {/* Contact Form */}
+            <div className="lg:col-span-3 min-w-0">
+              <div className="flex items-center justify-between gap-3 border-b border-chrome-dark/40 pb-5 mb-7">
+                <div className="flex items-center gap-3">
                   <div>
                     <p className="text-accent-text font-display uppercase tracking-widest text-xs mb-1">Phone</p>
-                    <a href="tel:+19852583831" className="text-chrome hover:text-accent-text transition-colors text-xl font-display tracking-wider">
+                    <a href="tel:+19852583831" className="text-chrome hover:text-accent-text transition-colors text-lg sm:text-xl font-display tracking-wide min-h-11 inline-flex items-center">
                       (985) 258-3831
                     </a>
                   </div>
                 </div>
+                <ScheduleButton className="btn-tertiary">Schedule Service</ScheduleButton>
+              </div>
+              <h2 id="contact-form-heading" className="text-section md:text-section-lg text-chrome mb-7">
+                Send Us a <span className="text-accent-text">Message</span>
+              </h2>
+              <div className="bg-primary-light border border-primary-light rounded-sm p-5 sm:p-8">
+                <ContactForm />
+              </div>
+            </div>
 
+            {/* Contact Info */}
+            <div className="contact-details lg:col-span-2 min-w-0 border-t border-chrome-dark/40 pt-8 lg:border-t-0 lg:pt-0">
+              <h2 className="text-section md:text-section-lg text-chrome mb-7">
+                Reach Out <span className="text-accent-text">Directly</span>
+              </h2>
+
+              <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-sm bg-accent/15 border border-accent/40 flex items-center justify-center shrink-0">
                     <svg className="w-5 h-5 text-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -148,28 +155,17 @@ export default function ContactPage() {
 
               <div className="mt-10 bg-primary-light border border-accent/40 rounded-sm p-6">
                 <h3 className="text-chrome font-display uppercase tracking-wider text-base mb-2">Book Online</h3>
-                <p className="text-chrome-dark text-sm leading-relaxed mb-5">
+                <p className="text-chrome-dark text-base leading-relaxed">
                   Know what you need? Pick a time and schedule your service online.
                 </p>
-                <ScheduleButton className="btn-accent">Schedule Service</ScheduleButton>
               </div>
 
               <div className="mt-6 bg-primary-light border border-primary-light rounded-sm p-6">
                 <h3 className="text-chrome font-display uppercase tracking-wider text-base mb-2">Free Quotes</h3>
-                <p className="text-chrome-dark text-sm leading-relaxed">
+                <p className="text-chrome-dark text-base leading-relaxed">
                   Every quote is free and honest. Colin walks through your truck or vehicle, listens to what you want,
                   and gives you a real price with no upsell pressure.
                 </p>
-              </div>
-            </div>
-
-            {/* Contact Form */}
-            <div className="lg:col-span-3">
-              <h2 id="contact-form-heading" className="text-3xl md:text-4xl text-chrome mb-7">
-                Send Us a <span className="text-accent-text">Message</span>
-              </h2>
-              <div className="bg-primary-light border border-primary-light rounded-sm p-8">
-                <ContactForm />
               </div>
             </div>
           </div>

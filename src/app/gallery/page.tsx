@@ -67,13 +67,13 @@ export default function GalleryPage() {
       />
 
       {/* ── HERO ────────────────────────────────────────────────── */}
-      <section className="bg-primary-dark py-24 md:py-28 text-chrome" aria-label="Gallery hero">
-        <div className="container-wide text-center">
+      <section className="bg-primary-dark py-12 md:py-16 text-chrome" aria-label="Gallery hero">
+        <div className="container-wide text-left">
           <p className="section-label">Our Portfolio</p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display uppercase mt-3 mb-5">
+          <h1 className="text-4xl md:text-5xl font-display uppercase mt-3 mb-5 max-w-4xl text-balance">
             Lift Kit &amp; Truck <span className="text-accent-text">Builds</span> From Our Lockport Shop
           </h1>
-          <p className="text-chrome-dark text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-chrome-dark text-lg max-w-2xl leading-relaxed">
             Lifted trucks, custom wheels, engine work, suspension installs, and ceramic coating from
             our shop in Lockport. Every photo is real work from real customers.
           </p>
@@ -81,18 +81,18 @@ export default function GalleryPage() {
       </section>
 
       {/* ── FILTER + GRID ───────────────────────────────────────── */}
-      <section className="section-padding bg-primary" aria-labelledby="gallery-grid-heading">
+      <section className="section-compact bg-primary" aria-labelledby="gallery-grid-heading">
         <div className="container-wide">
-          <div className="flex flex-wrap gap-2 justify-center mb-12" role="group" aria-label="Filter by category">
+          <div className="flex flex-wrap gap-2 mb-8 md:mb-10" role="group" aria-label="Filter by category">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActive(cat)}
                 aria-pressed={active === cat}
-                className={`px-5 py-2 rounded-sm font-display uppercase tracking-wider text-xs transition-colors duration-200 ${
+                className={`min-h-11 px-5 py-2 rounded-sm font-sans uppercase text-sm transition-colors duration-200 ${
                   active === cat
-                    ? 'bg-accent text-white border border-accent'
-                    : 'bg-primary-light text-chrome border border-primary-light hover:border-accent'
+                    ? 'bg-accent text-white border border-accent-text'
+                    : 'bg-primary-light text-chrome border border-chrome-dark hover:border-accent-text'
                 }`}
               >
                 {cat}
@@ -108,20 +108,19 @@ export default function GalleryPage() {
             {filtered.map((photo) => (
               <figure
                 key={photo.src}
-                className="relative group overflow-hidden rounded-sm border border-primary-light hover:border-accent transition-colors"
+                className="overflow-hidden rounded-sm border border-primary-light"
               >
                 <div className="relative aspect-[4/3]">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-primary-dark/20 to-transparent" />
                 </div>
-                <figcaption className="absolute bottom-0 left-0 right-0 px-5 py-4">
-                  <span className="inline-block text-accent-text text-xs font-display uppercase tracking-widest">
+                <figcaption className="px-4 py-3 bg-primary-dark">
+                  <span className="inline-block text-chrome text-sm font-sans uppercase">
                     {photo.category}
                   </span>
                 </figcaption>
@@ -136,22 +135,22 @@ export default function GalleryPage() {
       </section>
 
       {/* ── CTA ─────────────────────────────────────────────────── */}
-      <section className="bg-primary-dark section-padding text-center" aria-labelledby="gallery-cta-heading">
-        <div className="container-wide">
-          <h2 id="gallery-cta-heading" className="text-4xl md:text-5xl text-chrome mb-5">
+      <section className="closing-cta text-center" aria-labelledby="gallery-cta-heading">
+        <div className="container-wide closing-layout">
+          <h2 id="gallery-cta-heading" className="text-section md:text-section-lg text-chrome mb-5">
             Want Your Truck in <span className="text-accent-text">Our Gallery?</span>
           </h2>
           <p className="text-chrome-dark text-lg max-w-xl mx-auto mb-10">
             Bring it by, call us, or send a message. Free quotes, honest pricing, quality work.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className="cta-actions justify-center">
             <Link href="/contact" className="btn-accent">
               Get a Free Quote
             </Link>
-            <ScheduleButton />
             <a href="tel:+19852583831" className="btn-outline">
               Call (985) 258-3831
             </a>
+            <ScheduleButton />
           </div>
         </div>
       </section>

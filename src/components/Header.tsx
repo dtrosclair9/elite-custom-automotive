@@ -121,7 +121,7 @@ export default function Header() {
           <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
             <Link
               href="/"
-              className={`text-sm font-display uppercase tracking-wider transition-colors ${
+              className={`inline-flex min-h-11 items-center text-sm font-display uppercase tracking-wider transition-colors ${
                 pathname === '/' ? 'text-accent-text' : 'text-chrome hover:text-accent-text'
               }`}
             >
@@ -154,7 +154,7 @@ export default function Header() {
                     setServicesOpen(true)
                   }
                 }}
-                className={`min-h-[44px] text-sm font-display uppercase tracking-wider flex items-center gap-1 ${serviceFocus} ${
+                className={`min-h-11 text-sm font-display uppercase tracking-wider flex items-center gap-1 ${serviceFocus} ${
                   servicesOpen || pathname.startsWith('/services') ? 'text-accent-text' : 'text-chrome hover:text-accent-text'
                 }`}
                 aria-expanded={servicesOpen}
@@ -178,7 +178,7 @@ export default function Header() {
                         <Link
                           href={service.href}
                           onClick={() => setServicesOpen(false)}
-                          className={`flex min-h-[44px] items-start justify-between gap-3 text-chrome-light hover:text-accent-text ${serviceFocus}`}
+                          className={`flex min-h-11 items-start justify-between gap-3 text-chrome-light hover:text-accent-text ${serviceFocus}`}
                         >
                           <span>
                             <span className={`block font-display text-xl uppercase leading-snug ${index < 3 ? 'min-h-[50px]' : ''}`}>{service.title}</span>
@@ -194,7 +194,7 @@ export default function Header() {
                                 href={city.href}
                                 onClick={() => setServicesOpen(false)}
                                 aria-label={`${service.title} in ${city.city}`}
-                                className={`inline-flex min-h-[44px] items-center underline decoration-chrome-dark/50 underline-offset-4 hover:text-accent-text ${serviceFocus}`}
+                                className={`inline-flex min-h-11 items-center underline decoration-chrome-dark/50 underline-offset-4 hover:text-accent-text ${serviceFocus}`}
                               >
                                 {city.city}
                               </Link>
@@ -209,7 +209,7 @@ export default function Header() {
                     <Link
                       href="/services"
                       onClick={() => setServicesOpen(false)}
-                      className={`inline-flex min-h-[44px] items-center gap-3 font-display text-sm uppercase tracking-wider text-chrome-light hover:text-accent-text ${serviceFocus}`}
+                      className={`inline-flex min-h-11 items-center gap-3 font-display text-sm uppercase tracking-wider text-chrome-light hover:text-accent-text ${serviceFocus}`}
                     >
                       View all services <span aria-hidden="true">→</span>
                     </Link>
@@ -220,7 +220,7 @@ export default function Header() {
 
             <Link
               href="/about"
-              className={`text-sm font-display uppercase tracking-wider transition-colors ${
+              className={`inline-flex min-h-11 items-center text-sm font-display uppercase tracking-wider transition-colors ${
                 pathname === '/about' ? 'text-accent-text' : 'text-chrome hover:text-accent-text'
               }`}
             >
@@ -229,7 +229,7 @@ export default function Header() {
 
             <Link
               href="/contact"
-              className={`text-sm font-display uppercase tracking-wider transition-colors ${
+              className={`inline-flex min-h-11 items-center text-sm font-display uppercase tracking-wider transition-colors ${
                 pathname === '/contact' ? 'text-accent-text' : 'text-chrome hover:text-accent-text'
               }`}
             >
@@ -249,7 +249,7 @@ export default function Header() {
 
           {/* Mobile menu button */}
           <button
-            className="lg:hidden text-chrome p-2 rounded"
+            className="lg:hidden text-chrome h-11 w-11 inline-flex items-center justify-center rounded"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
@@ -282,7 +282,7 @@ export default function Header() {
                   onClick={() => setMobileServicesOpen((open) => !open)}
                   aria-expanded={mobileServicesOpen}
                   aria-controls="mobile-services"
-                  className={`flex min-h-[44px] w-full items-center justify-between px-3 py-3 text-sm font-display uppercase tracking-wider text-accent-text ${serviceFocus}`}
+                  className={`flex min-h-11 w-full items-center justify-between px-3 py-3 text-sm font-display uppercase tracking-wider text-accent-text ${serviceFocus}`}
                 >
                   Services
                   <svg className={`h-4 w-4 ${mobileServicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -308,7 +308,7 @@ export default function Header() {
                                 href={city.href}
                                 onClick={() => setMenuOpen(false)}
                                 aria-label={`${service.title} in ${city.city}`}
-                                className={`inline-flex min-h-[44px] items-center underline decoration-chrome-dark/50 underline-offset-4 hover:text-accent-text ${serviceFocus}`}
+                                className={`inline-flex min-h-11 items-center underline decoration-chrome-dark/50 underline-offset-4 hover:text-accent-text ${serviceFocus}`}
                               >
                                 {city.city}
                               </Link>
@@ -322,7 +322,7 @@ export default function Header() {
                     <Link
                       href="/services"
                       onClick={() => setMenuOpen(false)}
-                      className={`flex min-h-[44px] items-center justify-between gap-3 font-display text-sm uppercase tracking-wider text-accent-text ${serviceFocus}`}
+                      className={`flex min-h-11 items-center justify-between gap-3 font-display text-sm uppercase tracking-wider text-accent-text ${serviceFocus}`}
                     >
                       View all services <span aria-hidden="true">→</span>
                     </Link>

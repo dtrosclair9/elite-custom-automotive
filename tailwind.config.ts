@@ -34,6 +34,13 @@ const config: Config = {
         display: ['var(--font-oswald)', 'sans-serif'],
         serif: ['var(--font-oswald)', 'sans-serif'],
       },
+      fontSize: {
+        'section': ['2rem', { lineHeight: '1.15' }],
+        'section-lg': ['2.75rem', { lineHeight: '1.15' }],
+      },
+      lineHeight: { relaxed: '1.6' },
+      maxWidth: { reading: '65ch' },
+      aspectRatio: { photo: '3 / 2' },
       backgroundImage: {
         'chrome-gradient': 'linear-gradient(180deg, #E1E4E8 0%, #8B9099 100%)',
         'hero-fade': 'linear-gradient(180deg, rgba(6,8,11,0.2) 0%, rgba(6,8,11,0.85) 100%)',

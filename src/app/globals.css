@@ -8,16 +8,20 @@
   }
 
   body {
-    @apply bg-primary text-chrome;
+    @apply bg-primary text-chrome font-sans text-base leading-relaxed;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display uppercase tracking-wide;
   }
 
+  h2, h3 {
+    @apply text-balance;
+  }
+
   /* Visible keyboard focus indicator (WCAG 2.4.7 / 1.4.11) */
   :focus-visible {
-    outline: 2px solid #5C8DEF;
+    outline: 2px solid theme('colors.accent.text');
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -30,22 +34,22 @@
   }
   .skip-link:focus {
     @apply not-sr-only fixed top-3 left-3 z-[100] bg-accent text-white font-display uppercase tracking-wider px-5 py-3 rounded-sm;
-    outline: 2px solid #5C8DEF;
+    outline: 2px solid theme('colors.accent.text');
     outline-offset: 2px;
   }
 }
 
 @layer components {
   .btn-accent {
-    @apply bg-accent hover:bg-accent-light text-white font-display uppercase tracking-wider px-7 py-3.5 rounded-sm transition-colors duration-200 inline-block;
+    @apply bg-accent hover:bg-accent-dark text-white font-display uppercase tracking-wider px-7 py-3.5 rounded-sm transition-colors duration-200 inline-flex min-h-11 items-center justify-center text-center;
   }
 
   .btn-outline {
-    @apply border-2 border-chrome text-chrome hover:bg-chrome hover:text-primary font-display uppercase tracking-wider px-7 py-3.5 rounded-sm transition-colors duration-200 inline-block;
+    @apply border-2 border-chrome text-chrome hover:bg-chrome hover:text-primary font-display uppercase tracking-wider px-7 py-3.5 rounded-sm transition-colors duration-200 inline-flex min-h-11 items-center justify-center text-center;
   }
 
   .btn-chrome {
-    @apply bg-chrome-gradient text-primary font-display uppercase tracking-wider px-7 py-3.5 rounded-sm hover:opacity-90 transition-opacity duration-200 inline-block;
+    @apply bg-chrome text-primary font-display uppercase tracking-wider px-7 py-3.5 rounded-sm hover:opacity-90 transition-opacity duration-200 inline-flex min-h-11 items-center justify-center text-center;
   }
 
   .section-padding {
@@ -61,6 +65,30 @@
   }
 
   .chrome-divider {
-    @apply h-px bg-gradient-to-r from-transparent via-chrome-dark to-transparent;
+    @apply h-px bg-chrome-dark;
   }
+}
+
+@layer components {
+  .section-compact { @apply py-10 md:py-14; }
+  .section-standard { @apply py-14 md:py-20; }
+  .section-feature { @apply py-20 md:py-28; }
+  .btn-tertiary {
+    @apply inline-flex min-h-11 items-center justify-center px-3 py-3 text-base uppercase text-chrome underline underline-offset-4 decoration-accent-text hover:text-accent-text transition-colors;
+  }
+  .cta-actions { @apply flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4; }
+  .cta-actions > .btn-accent, .cta-actions > .btn-outline { @apply w-full sm:w-auto; }
+  .closing-cta { @apply border-t border-primary-light bg-primary-dark section-standard; }
+  .closing-layout { @apply lg:grid lg:grid-cols-2 lg:gap-x-12 lg:items-center lg:text-left; }
+  .closing-layout > h2 { @apply lg:col-start-1; }
+  .closing-layout > p { @apply lg:col-start-1 lg:mx-0 lg:mb-0; }
+  .closing-layout > .cta-actions { @apply lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:justify-end; }
+  .area-layout { @apply lg:grid lg:grid-cols-2 lg:gap-x-12 text-left; }
+  .area-layout > .section-label, .area-layout > h2, .area-layout > p { @apply lg:col-start-1; }
+  .area-layout > p { @apply mx-0; }
+  .area-layout > .city-list { @apply lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-center; }
+  .city-list { @apply flex flex-wrap gap-y-3 text-base uppercase text-chrome; }
+  .city-list > li { @apply pr-4 mr-4 border-r border-chrome-dark last:border-r-0; }
+  .contact-details a { @apply inline-flex min-h-11 items-center; }
+  .site-footer a { @apply inline-flex min-h-11 items-center; }
 }

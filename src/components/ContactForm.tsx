@@ -41,7 +41,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="name" className="block text-sm font-display uppercase tracking-wider text-chrome mb-1.5">
+          <label htmlFor="name" className="block text-base font-sans font-medium uppercase text-chrome mb-1.5">
             Full Name <span className="text-accent-text" aria-hidden="true">*</span>
           </label>
           <input
@@ -50,12 +50,12 @@ export default function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            className="w-full bg-primary border border-primary-light rounded-sm px-4 py-3 text-sm text-chrome placeholder-chrome-dark focus:outline-none focus:border-accent transition"
+            className="w-full bg-primary border border-chrome-dark rounded-sm px-4 py-3 text-base min-h-12 text-chrome placeholder-chrome-dark focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-text focus:border-accent-text transition"
             placeholder="John Doe"
           />
         </div>
         <div>
-          <label htmlFor="phone" className="block text-sm font-display uppercase tracking-wider text-chrome mb-1.5">
+          <label htmlFor="phone" className="block text-base font-sans font-medium uppercase text-chrome mb-1.5">
             Phone
           </label>
           <input
@@ -63,14 +63,14 @@ export default function ContactForm() {
             name="phone"
             type="tel"
             autoComplete="tel"
-            className="w-full bg-primary border border-primary-light rounded-sm px-4 py-3 text-sm text-chrome placeholder-chrome-dark focus:outline-none focus:border-accent transition"
+            className="w-full bg-primary border border-chrome-dark rounded-sm px-4 py-3 text-base min-h-12 text-chrome placeholder-chrome-dark focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-text focus:border-accent-text transition"
             placeholder="(985) 555-1234"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-display uppercase tracking-wider text-chrome mb-1.5">
+        <label htmlFor="email" className="block text-base font-sans font-medium uppercase text-chrome mb-1.5">
           Email <span className="text-accent-text" aria-hidden="true">*</span>
         </label>
         <input
@@ -79,32 +79,32 @@ export default function ContactForm() {
           type="email"
           required
           autoComplete="email"
-          className="w-full bg-primary border border-primary-light rounded-sm px-4 py-3 text-sm text-chrome placeholder-chrome-dark focus:outline-none focus:border-accent transition"
+          className="w-full bg-primary border border-chrome-dark rounded-sm px-4 py-3 text-base min-h-12 text-chrome placeholder-chrome-dark focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-text focus:border-accent-text transition"
           placeholder="you@example.com"
         />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="vehicle" className="block text-sm font-display uppercase tracking-wider text-chrome mb-1.5">
+          <label htmlFor="vehicle" className="block text-base font-sans font-medium uppercase text-chrome mb-1.5">
             Year / Make / Model
           </label>
           <input
             id="vehicle"
             name="vehicle"
             type="text"
-            className="w-full bg-primary border border-primary-light rounded-sm px-4 py-3 text-sm text-chrome placeholder-chrome-dark focus:outline-none focus:border-accent transition"
+            className="w-full bg-primary border border-chrome-dark rounded-sm px-4 py-3 text-base min-h-12 text-chrome placeholder-chrome-dark focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-text focus:border-accent-text transition"
             placeholder="2023 Ford F-250"
           />
         </div>
         <div>
-          <label htmlFor="service" className="block text-sm font-display uppercase tracking-wider text-chrome mb-1.5">
+          <label htmlFor="service" className="block text-base font-sans font-medium uppercase text-chrome mb-1.5">
             Service
           </label>
           <select
             id="service"
             name="service"
-            className="w-full bg-primary border border-primary-light rounded-sm px-4 py-3 text-sm text-chrome focus:outline-none focus:border-accent transition"
+            className="w-full bg-primary border border-chrome-dark rounded-sm px-4 py-3 text-base min-h-12 text-chrome focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-text focus:border-accent-text transition"
           >
             <option value="">Select a service...</option>
             <option>Lift Kit / Suspension Install</option>
@@ -120,7 +120,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="referral_source" className="block text-sm font-display uppercase tracking-wider text-chrome mb-1.5">
+        <label htmlFor="referral_source" className="block text-base font-sans font-medium uppercase text-chrome mb-1.5">
           How Did You Find Us? <span className="text-accent-text" aria-hidden="true">*</span>
         </label>
         <select
@@ -128,7 +128,7 @@ export default function ContactForm() {
           name="referral_source"
           required
           defaultValue=""
-          className="w-full bg-primary border border-primary-light rounded-sm px-4 py-3 text-sm text-chrome focus:outline-none focus:border-accent transition"
+          className="w-full bg-primary border border-chrome-dark rounded-sm px-4 py-3 text-base min-h-12 text-chrome focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-text focus:border-accent-text transition"
         >
           <option value="" disabled>Select an option...</option>
           <option>Google Search</option>
@@ -142,7 +142,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-display uppercase tracking-wider text-chrome mb-1.5">
+        <label htmlFor="message" className="block text-base font-sans font-medium uppercase text-chrome mb-1.5">
           Tell Us About Your Project <span className="text-accent-text" aria-hidden="true">*</span>
         </label>
         <textarea
@@ -150,7 +150,7 @@ export default function ContactForm() {
           name="message"
           required
           rows={5}
-          className="w-full bg-primary border border-primary-light rounded-sm px-4 py-3 text-sm text-chrome placeholder-chrome-dark focus:outline-none focus:border-accent transition resize-y"
+          className="w-full bg-primary border border-chrome-dark rounded-sm px-4 py-3 text-base min-h-12 text-chrome placeholder-chrome-dark focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent-text focus:border-accent-text transition resize-y"
           placeholder="Tell us what you're looking to build, fix, or upgrade. The more detail, the better the quote."
         />
       </div>

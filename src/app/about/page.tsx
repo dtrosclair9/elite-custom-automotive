@@ -65,10 +65,10 @@ export default function AboutPage() {
       />
 
       {/* ── HERO ────────────────────────────────────────────────── */}
-      <section className="bg-primary-dark py-24 md:py-28 text-chrome" aria-label="About hero">
+      <section className="bg-primary-dark py-12 md:py-16 text-chrome" aria-label="About hero">
         <div className="container-wide text-center">
           <p className="section-label">Our Story</p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display uppercase mt-3 mb-5">
+          <h1 className="text-4xl md:text-5xl font-display uppercase mt-3 mb-5 max-w-4xl mx-auto text-balance">
             About <span className="text-accent-text">Elite Custom Automotive</span> in Lockport, LA
           </h1>
           <p className="text-chrome-dark text-lg max-w-2xl mx-auto leading-relaxed">
@@ -79,16 +79,16 @@ export default function AboutPage() {
       </section>
 
       {/* ── ABOUT OWNER ─────────────────────────────────────────── */}
-      <section className="section-padding bg-primary" aria-labelledby="owner-heading">
+      <section className="section-standard bg-primary" aria-labelledby="owner-heading">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-            <div className="relative h-96 lg:h-[540px] rounded-sm overflow-hidden border border-primary-light">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+            <div className="relative w-full max-w-lg mx-auto aspect-square lg:max-w-none lg:aspect-auto lg:h-[540px] rounded-sm overflow-hidden border border-primary-light">
               <Image
                 src="/images/colin-family.jpg"
                 alt="Colin Richard with his wife and two children — owner of Elite Custom Automotive in Lockport, Louisiana"
                 fill
-                className="object-cover object-top"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+                sizes="(min-width: 1280px) 580px, (min-width: 1024px) calc((100vw - 120px) / 2), (min-width: 640px) 512px, calc(100vw - 32px)"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/85 via-primary-dark/10 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">
@@ -100,7 +100,7 @@ export default function AboutPage() {
 
             <div>
               <p className="section-label">Meet the Owner</p>
-              <h2 id="owner-heading" className="text-4xl md:text-5xl text-chrome mt-3 mb-7">
+              <h2 id="owner-heading" className="text-section md:text-section-lg text-chrome mt-3 mb-7">
                 Colin Richard
               </h2>
 
@@ -146,23 +146,22 @@ export default function AboutPage() {
       </section>
 
       {/* ── DREAM / WHY IT STARTED ──────────────────────────────── */}
-      <section className="bg-primary-dark py-20 md:py-24" aria-labelledby="dream-heading">
+      <section className="section-standard bg-primary-dark" aria-labelledby="dream-heading">
         <div className="container-wide">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5 relative aspect-[3/4] rounded-sm overflow-hidden border border-primary-light">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-5 relative w-full max-w-md mx-auto lg:max-w-none aspect-[3/4] rounded-sm overflow-hidden border border-primary-light">
               <Image
                 src="/images/dream-sign.jpg"
                 alt="Colin Richard's young son holding an 'It All Starts With A Dream' Lamborghini print at the Elite Custom Automotive shop"
                 fill
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 42vw"
+                sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, (min-width: 640px) 448px, calc(100vw - 32px)"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/40 to-transparent pointer-events-none" />
             </div>
 
             <div className="lg:col-span-7">
               <p className="section-label">Why It Started</p>
-              <h2 id="dream-heading" className="text-4xl md:text-5xl text-chrome font-display uppercase mt-3 mb-7 leading-tight">
+              <h2 id="dream-heading" className="text-section md:text-section-lg text-chrome font-display uppercase mt-3 mb-7 leading-tight">
                 It All Starts<br />
                 <span className="text-accent-text">With a Dream</span>
               </h2>
@@ -186,23 +185,23 @@ export default function AboutPage() {
       </section>
 
       {/* ── VALUES ──────────────────────────────────────────────── */}
-      <section className="section-padding bg-primary-dark" aria-labelledby="values-heading">
+      <section className="section-standard pt-0 md:pt-0 bg-primary-dark" aria-labelledby="values-heading">
         <div className="container-wide">
-          <div className="text-center mb-14 max-w-2xl mx-auto">
+          <div className="text-center mb-8 md:mb-10 max-w-2xl mx-auto">
             <p className="section-label">How We Work</p>
-            <h2 id="values-heading" className="text-4xl md:text-5xl text-chrome mt-3">
+            <h2 id="values-heading" className="text-section md:text-section-lg text-chrome mt-3">
               Our Core <span className="text-accent-text">Values</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-12">
             {values.map((value, i) => (
-              <article key={value.title} className="bg-primary border border-primary-light rounded-sm p-8">
-                <p className="text-accent-text font-display uppercase tracking-widest text-xs mb-3">
+              <article key={value.title} className="border-t border-chrome-dark/40 py-6">
+                <p className="text-accent-text font-display text-2xl mb-3">
                   {String(i + 1).padStart(2, '0')}
                 </p>
                 <h3 className="text-chrome text-xl mb-3">{value.title}</h3>
-                <p className="text-chrome-dark text-sm leading-relaxed">{value.description}</p>
+                <p className="text-chrome-dark text-base leading-relaxed">{value.description}</p>
               </article>
             ))}
           </div>
@@ -210,44 +209,44 @@ export default function AboutPage() {
       </section>
 
       {/* ── SERVICE AREA ────────────────────────────────────────── */}
-      <section className="section-padding bg-primary" aria-labelledby="service-area-heading">
-        <div className="container-wide text-center">
+      <section className="section-compact bg-primary" aria-labelledby="service-area-heading">
+        <div className="container-wide area-layout">
           <p className="section-label">Where We Work</p>
-          <h2 id="service-area-heading" className="text-4xl md:text-5xl text-chrome mt-3 mb-6">
+          <h2 id="service-area-heading" className="text-section md:text-section-lg text-chrome mt-3 mb-6">
             Serving <span className="text-accent-text">Bayou Country</span>
           </h2>
-          <p className="text-chrome-dark max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-chrome-dark max-w-2xl mb-8 lg:mb-0 leading-relaxed">
             Elite Custom Automotive is based at <strong className="text-chrome">5609 Hwy 1, Lockport, LA</strong> and
             serves truck owners and drivers throughout Lafourche and Terrebonne Parish.
           </p>
-          <div className="flex flex-wrap gap-3 justify-center text-sm font-display uppercase tracking-wider">
+          <ul className="city-list">
             {['Lockport', 'Houma', 'Thibodaux', 'Raceland', 'Larose', 'Galliano', 'Cut Off', 'Mathews', 'Bourg', 'Schriever', 'Chauvin'].map((city) => (
-              <span key={city} className="bg-primary-light border border-primary-light text-chrome px-4 py-2 rounded-sm">
+              <li key={city}>
                 {city}, LA
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* ── CTA ─────────────────────────────────────────────────── */}
-      <section className="bg-primary-dark section-padding text-center" aria-labelledby="about-cta-heading">
-        <div className="container-wide">
-          <h2 id="about-cta-heading" className="text-4xl md:text-5xl text-chrome mb-5">
+      <section className="closing-cta text-center" aria-labelledby="about-cta-heading">
+        <div className="container-wide closing-layout">
+          <h2 id="about-cta-heading" className="text-section md:text-section-lg text-chrome mb-5">
             Let&apos;s Build <span className="text-accent-text">Something</span>
           </h2>
           <p className="text-chrome-dark text-lg max-w-xl mx-auto mb-10">
             Whether it&apos;s a leveling kit, a full custom build, or a major engine rebuild — Colin and the team
             are ready to talk it through.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className="cta-actions justify-center">
             <Link href="/contact" className="btn-accent text-base">
               Get a Free Quote
             </Link>
-            <ScheduleButton />
             <a href="tel:+19852583831" className="btn-outline text-base">
               Call (985) 258-3831
             </a>
+            <ScheduleButton />
           </div>
         </div>
       </section>

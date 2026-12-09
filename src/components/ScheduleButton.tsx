@@ -9,7 +9,7 @@ declare global {
 // Opens the AutoOps scheduler (script loaded in layout.tsx). Falls back to the
 // contact page if the AutoOps script hasn't loaded or was blocked.
 export default function ScheduleButton({
-  className = 'btn-outline text-base',
+  className = 'btn-tertiary',
   children = 'Schedule Service',
 }: {
   className?: string
